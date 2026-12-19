@@ -1,0 +1,1 @@
+<x-layouts.public title="Gangguan layanan"><div class="error-view space-y-4"><p class="text-sm font-semibold text-brand-700">500</p><h1 class="text-3xl font-bold text-brand-900">Layanan sedang terganggu</h1><p>Silakan coba lagi beberapa saat.</p><a href="{{ route('home') }}" class="text-brand-800 underline">Kembali ke beranda</a></div></x-layouts.public>

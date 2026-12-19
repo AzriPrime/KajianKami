@@ -1,0 +1,10 @@
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:8082:80"
+  app:
+    environment:
+      DB_DATABASE: kajiankami_nfr_probe
+  db:
+    environment:
+      POSTGRES_DB: kajiankami_nfr_probe

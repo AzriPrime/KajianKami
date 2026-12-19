@@ -1,0 +1,43 @@
+name: Wave 0 foundation
+
+on:
+  workflow_dispatch:
+
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Create isolated local configuration
+        run: |
+          cp .env.example .env
+          app_key="$(openssl rand -base64 32)"
+          db_password="$(openssl rand -hex 24)"
+          sed -i "s|^APP_KEY=.*$|APP_KEY=base64:$app_key|" .env
+          sed -i "s|^DB_PASSWORD=.*$|DB_PASSWORD=$db_password|" .env
+      - name: Build and start the foundation
+        run: |
+          docker compose config --quiet
+          docker compose up --build --detach --wait
+          curl --fail --silent --retry 12 --retry-all-errors http://127.0.0.1:8080/up > /dev/null
+      - name: Test Laravel and PostgreSQL
+        run: |
+          docker compose exec -T app php artisan route:list --except-vendor
+          docker compose exec -T app composer test
+          docker compose exec -T app php artisan db:show
+          docker compose exec -T app composer audit --locked --no-interaction
+      - name: Test the compiled page in Chromium
+        run: |
+          npm ci
+          npm audit --omit=dev --audit-level=moderate
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Stop the test stack
+        if: always()
+        run: docker compose down

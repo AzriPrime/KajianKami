@@ -1,0 +1,107 @@
+{
+  "kind": "exploratory_local_probe_not_nfr_acceptance",
+  "origin": "http://127.0.0.1:8082",
+  "node": "v24.19.0",
+  "timestamp_utc": "2026-12-18T04:11:41.050Z",
+  "results": [
+    {
+      "scenario": "events_keyword_city",
+      "round": 1,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 77,
+      "median_ms": 191,
+      "p95_ms": 329,
+      "max_ms": 362,
+      "wall_ms": 365
+    },
+    {
+      "scenario": "events_keyword_city",
+      "round": 2,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 59,
+      "median_ms": 179,
+      "p95_ms": 296,
+      "max_ms": 297,
+      "wall_ms": 298
+    },
+    {
+      "scenario": "events_keyword_city",
+      "round": 3,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 67,
+      "median_ms": 188,
+      "p95_ms": 304,
+      "max_ms": 305,
+      "wall_ms": 306
+    },
+    {
+      "scenario": "events_category_city",
+      "round": 1,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 38,
+      "median_ms": 117,
+      "p95_ms": 197,
+      "max_ms": 197,
+      "wall_ms": 198
+    },
+    {
+      "scenario": "events_category_city",
+      "round": 2,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 42,
+      "median_ms": 120,
+      "p95_ms": 198,
+      "max_ms": 199,
+      "wall_ms": 199
+    },
+    {
+      "scenario": "events_category_city",
+      "round": 3,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 42,
+      "median_ms": 123,
+      "p95_ms": 207,
+      "max_ms": 207,
+      "wall_ms": 208
+    },
+    {
+      "scenario": "mosques_keyword_city",
+      "round": 1,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 30,
+      "median_ms": 85,
+      "p95_ms": 138,
+      "max_ms": 138,
+      "wall_ms": 139
+    },
+    {
+      "scenario": "mosques_keyword_city",
+      "round": 2,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 28,
+      "median_ms": 81,
+      "p95_ms": 134,
+      "max_ms": 134,
+      "wall_ms": 135
+    },
+    {
+      "scenario": "mosques_keyword_city",
+      "round": 3,
+      "requests": 20,
+      "http_200": 20,
+      "min_ms": 30,
+      "median_ms": 59,
+      "p95_ms": 118,
+      "max_ms": 118,
+      "wall_ms": 118
+    }
+  ]
+}

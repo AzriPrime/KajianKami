@@ -1,0 +1,245 @@
+[
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Raya Sabilal Muhtadin",
+        "address": "Jl. Jenderal Sudirman, Banjarmasin Tengah",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.1.22.12.05.000001",
+        "latitude": -3.318967,
+        "longitude": 114.591243
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid At-Taqwa",
+        "address": "Jl. A. Yani Km 4,5 No. 635, RT 21, Kebun Bunga",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.3.22.12.02.000003",
+        "latitude": -3.334366,
+        "longitude": 114.615726
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Al-Mukhlisin",
+        "address": "Jl. Mangga III, Kompleks Pendidikan Muhammadiyah, Kebun Bunga",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.6.22.12.02.000046",
+        "latitude": -3.326067,
+        "longitude": 114.612089
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Al-Munawwarah",
+        "address": "Jl. Pramuka RT 10 RW 01, Pemurus Luar",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.4.22.12.02.000057",
+        "latitude": -3.316055,
+        "longitude": 114.620942
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Miftahul Ma’arif",
+        "address": "Jl. Kelayan A, Gang H. Arif, Banjarmasin Selatan",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Hayatul Ibadah",
+        "address": "Jl. Gerilya, Kampung Baru RT 16, Banjarmasin Selatan",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Baiturrahman",
+        "address": "Jl. Nakula XI, Bumi Pemurus Permai, Banjarmasin Selatan",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Al-Hikmah",
+        "address": "Jl. Kelayan A No. 1, Banjarmasin Selatan",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Nuruddin",
+        "address": "Jl. Kelayan A 1 RT 01 RW 01, Murung Raya",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarmasin",
+        "name": "Masjid Al-Muttaqien",
+        "address": "Jl. Rantauan Darat, Kelayan Selatan",
+        "source": "https://kalsel.kemenag.go.id/files/file/daftarkhatib/0bf1706261654.pdf#page=4",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Agung Al-Munawwarah",
+        "address": "Jl. Trikora, Kemuning, Banjarbaru Selatan",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.2.22.13.04.000004",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Al-Baytar",
+        "address": "Jl. Unlam III RT 09, Kompleks Unlam, Sungai Besar",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.6.22.13.04.000016",
+        "latitude": -3.444797,
+        "longitude": 114.840732
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Al-Hidayah",
+        "address": "Jl. Sidodadi RT 4/5, Banjarbaru Selatan",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z/",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Al-Muhtadien",
+        "address": "Jl. A. Yani Km 23, Liang Anggang",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z/",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Al-Firdaus",
+        "address": "Jl. Purnawirawan, Palam, Cempaka",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z/",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Assalam",
+        "address": "Jl. Kelapa Gading 1, Banjarbaru Selatan",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z_index3.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Baitul Azhim",
+        "address": "Jl. Bhayangkara RT 14, Banjarbaru Selatan",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z_index3.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Baitul Ma’mur",
+        "address": "Jl. Sukamara, Liang Anggang",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/nama_masjid_a_z_index3.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Quba",
+        "address": "Jl. Karang Anyar II, Pondok Papan, Loktabat Utara",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/alamat_masjid_a_z_index9.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Banjarbaru",
+        "name": "Masjid Al-Jafri",
+        "address": "Jl. K.H. Abdul Khalik RT 13 RW 09, Banjarbaru Selatan",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kota-banjarbaru/alamat_masjid_a_z_index9.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Agung Al-Karomah",
+        "address": "Jl. Ahmad Yani Km 41, Murung Keraton",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.2.22.03.05.000001",
+        "latitude": -3.405172,
+        "longitude": 114.848271,
+        "source2": "https://destinasiwisata.banjarkab.go.id/appnews/welcome/detail/1346",
+        "source3": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/"
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Nurul Iman",
+        "address": "Jl. Masjid RT 10, Indra Sari",
+        "source": "https://simas.kemenag.go.id/profil/masjid/01.4.22.03.05.000016",
+        "latitude": -3.429698,
+        "longitude": 114.870149
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Al-Ihsan",
+        "address": "Jl. Veteran RT 03, Keraton",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Al-Furqon",
+        "address": "Jl. A. Yani, Gang Wiryo Utomo RT 02, Jawa",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid As-Shobirin",
+        "address": "Jl. Melati RT 01, Bincau",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Bani Al-Ahdal",
+        "address": "Jl. Batas Kota Ujung, Kompleks Perumahan Citra RT 04",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Darul Huda",
+        "address": "Jl. Melati RT 02, Labuan Tabu",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z_index2.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Muhammad Ali",
+        "address": "Jl. Irigasi Lutfia Tunggal, Bincau",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z_index2.html",
+        "latitude": null,
+        "longitude": null
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Nurul Anshar",
+        "address": "Pondok Pesantren Darul Hijrah Putra RT 08, Cindai Alus",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z_index2.html",
+        "latitude": null,
+        "longitude": null,
+        "source2": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/index3.html"
+    },
+    {
+        "city": "Martapura",
+        "name": "Masjid Syi’arusshalihin",
+        "address": "Jl. Sekumpul, Sekumpul",
+        "source": "https://www.dream.co.id/profil-masjid/kalimantan-selatan/kab-banjar/martapura/nama_masjid_a_z_index2.html",
+        "latitude": null,
+        "longitude": null
+    }
+]

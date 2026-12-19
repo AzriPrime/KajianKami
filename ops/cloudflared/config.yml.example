@@ -1,0 +1,7 @@
+# Template only. Do not activate before privacy and deployment approval.
+tunnel: REPLACE_WITH_TUNNEL_ID
+credentials-file: /etc/cloudflared/REPLACE_WITH_TUNNEL_ID.json
+ingress:
+  - hostname: kajian.example.com
+    service: http://127.0.0.1:8080
+  - service: http_status:404

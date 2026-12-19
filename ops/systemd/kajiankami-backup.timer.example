@@ -1,0 +1,10 @@
+[Unit]
+Description=KajianKami backup (schedule requires Elephant approval)
+
+[Timer]
+OnCalendar=__ELEPHANT_APPROVED_SCHEDULE__
+Persistent=true
+Unit=kajiankami-backup.service
+
+[Install]
+WantedBy=timers.target

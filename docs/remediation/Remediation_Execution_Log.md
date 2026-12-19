@@ -1,0 +1,17 @@
+# Log eksekusi remediation
+
+**17 Desember 2026 WITA.** Semua langkah lokal; tidak ada commit/push/deploy.
+
+1. Membaca kontrak Elephant, dokumen EGM relevan, audit 16 temuan, dan mandat remediation. Menjaga lima tabel domain, stack terkunci, serta E-04–E-07 OPEN.
+2. Menambah regresi merah untuk file bukti hilang, PATCH parsial, Maps URL salah; memperbaiki `VerificationEvidence`, `GoogleMapsUrl`, dan perbandingan PATCH. Tes fokus kemudian lulus.
+3. Menambah test kontras desktop/mobile; memperbaiki token CTA dan headline tanpa klaim GEO.
+4. Menambah regresi log alasan mirip identitas; mengganti raw reason dengan metadata + HMAC fingerprint. Menambah tes lock kategori dengan koneksi PostgreSQL kedua; memindahkan cek kategori ke transaksi dan memakai row lock.
+5. Menambah tes Fortify, direktori terisi, filter/pagination, share/ICS, upload invalid, dan Playwright journey sintetis. Browser menemukan HTTP 500 karena cache CLI dibuat root; `Dockerfile` sekarang menjalankan runtime sebagai `www-data` dan memberi izin storage. Browser berikutnya menemukan tombol aksi tidak submit; Blade diperbaiki. Journey kemudian lulus.
+6. Menjalankan Pest pada proyek database terpisah. Run pertama gagal 14 tes karena `storage/framework/testing` tidak dapat ditulis oleh `www-data`; izin image dibetulkan. Cache Pest dan Composer runtime juga dibuat writable. Setelah menambah coverage slug permanen dan statistik dashboard, hasil final pada DB uji baru: **35 passed, 269 assertions** tanpa peringatan izin cache.
+7. Menjalankan Playwright akhir: **6 passed**. PHP syntax: **69 file OK**. Vite build: **PASS**. HTTP `/up`, `/`, `/masjid`, `/kajian`: **200**. Percobaan smoke `/health` menghasilkan 404 karena endpoint health yang benar adalah `/up`; perintah diperbaiki.
+8. Audit Composer awal berhasil setelah sebelumnya timeout: **35 advisory pada 8 paket**. Pembaruan minimal kompatibel: Guzzle 8.7.0→8.8.1, PSR-7 3.6.1→3.7.0, tujuh Symfony 8.2.1→8.2.2. Audit Composer akhir **0 advisory**; npm production **0 vulnerability**. Lockfile baru diuji ulang penuh.
+9. Backup age+rclone lokal ke restore terisolasi: checksum dua payload **OK**, 8 tabel pulih, 12 referensi media empat jenis cocok. Checker pertama salah memetakan root disk dan stdin; diperbaiki tanpa mengubah backup. Simulasi pada proyek race terpisah menghapus satu logo sintetis di antara dump/tar dan membuktikan mismatch DB/media.
+10. Fresh migrate/rollback/remigrate pada proyek schema baru: **0→8→1→8** tabel. Skrip awal mengira rollback menghapus ledger `migrations` sehingga berhenti pada 1 tabel; assertion diperbaiki, remigrate dilanjutkan dan 8 tabel dikonfirmasi. Tidak ada rollback pada DB utama atau audit yang berisi akun sintetis.
+11. Menyusun delapan artefak `docs/remediation/`, memperbarui keputusan implementasi/progress, dan memeriksa batas go-live. Laporan menyerahkan RV-05, RV-06, E-04–E-07 sebagai gate tersisa.
+12. Menghentikan empat proyek pengujian/restore/schema dengan `docker compose down` **tanpa `-v`**, sehingga volume tetap tersedia. Stack audit tetap hidup di loopback 8081. Membangun ulang stack root lokal dari image final tanpa reset; `/up`, `/`, `/masjid`, `/kajian` HTTP 200, **5 Playwright foundation passed**; DB root tetap 8 tabel/0 akun/0 organisasi/0 kegiatan, runtime `www-data`.
+13. Elephant mengesahkan Amendment E-06A: Figma/current UI menjadi baseline interim, desain final bukan blocker fitur. Decision Register, handoff desain, register blocker, readiness, dan laporan diselaraskan; tidak ada perubahan kode visual, business logic, atau klaim UAT final.

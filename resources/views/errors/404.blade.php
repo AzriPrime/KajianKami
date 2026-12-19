@@ -1,0 +1,1 @@
+<x-layouts.public title="Halaman tidak ditemukan"><div class="error-view space-y-4"><p class="text-sm font-semibold text-brand-700">404</p><h1 class="text-3xl font-bold text-brand-900">Halaman tidak ditemukan</h1><p>Halaman ini mungkin sudah tidak tersedia.</p><a href="{{ route('home') }}" class="text-brand-800 underline">Kembali ke beranda</a></div></x-layouts.public>

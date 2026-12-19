@@ -1,0 +1,1 @@
+<x-layouts.public title="Sesi kedaluwarsa"><div class="error-view space-y-4"><p class="text-sm font-semibold text-brand-700">419</p><h1 class="text-3xl font-bold text-brand-900">Sesi kedaluwarsa</h1><p>Muat ulang halaman dan kirim formulir kembali.</p><a href="{{ route('home') }}" class="text-brand-800 underline">Kembali ke beranda</a></div></x-layouts.public>

@@ -1,0 +1,1 @@
+<x-layouts.public title="Akses ditolak"><div class="error-view space-y-4"><p class="text-sm font-semibold text-brand-700">403</p><h1 class="text-3xl font-bold text-brand-900">Akses ditolak</h1><p>Anda tidak memiliki izin untuk membuka halaman ini.</p><a href="{{ route('home') }}" class="text-brand-800 underline">Kembali ke beranda</a></div></x-layouts.public>

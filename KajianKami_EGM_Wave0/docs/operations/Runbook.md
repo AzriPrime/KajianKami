@@ -1,0 +1,8 @@
+# Operations — draft implementation checklist
+1. Inventory Windows/WSL2 Ubuntu 24.04 host, disk/RAM, systemd; record actual versions. Elephant selected Docker Desktop with WSL2 backend as the single runtime; avoid parallel Docker Engine ambiguity.
+2. DevOps prepares Compose and Dockerfile; Nginx document root public; internal FastCGI app and PostgreSQL; no public DB port. Use isolated test database, named DB/media volumes, .env.example placeholders; no secret commits.
+3. Build frontend assets with Vite and PHP dependencies; migrations/seeds only after schema approval. Smoke test locally before configuring tunnel. Cloudflare tunnel token private; test external HTTPS and trusted proxy settings.
+4. Test host reboot/startup, WSL2 shutdown, Docker restart, tunnel reconnection; Windows sleep/off = unavailable. Do not promise 24/7. Use documented start/stop procedure.
+5. Backup draft: systemd timer daily 02:00 WITA, Persistent=true; Bash pg_dump plus tar of media (public/private), coordinated consistent backup point, age encryption, upload via rclone to private R2, verify upload and log without secrets. Retention baseline 14 days; privacy deletion across backups still requires policy. Protect age private key separately. Backup failure alert/procedure to PM, no success claim on partial backup.
+6. Restore to isolated target: fetch encrypted snapshot, verify/decrypt, restore DB and media, run integrity and login/directories smoke tests with synthetic data; no overwrite production. Record recovery duration and failure limitations. Test at least once before demo.
+7. Production gate: retentions/privacy notice, real document handling approved, domain/tunnel, all P0 tests, PM release approval.

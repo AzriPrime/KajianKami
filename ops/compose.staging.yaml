@@ -1,0 +1,39 @@
+services:
+  app:
+    image: kajiankami-staging-app:local
+    env_file: !reset []
+    environment:
+      APP_ENV: staging
+      APP_NAME: KajianKami
+      APP_DEBUG: "false"
+      APP_URL: http://127.0.0.1:8098
+      DB_DATABASE: kk_staging
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      LOG_CHANNEL: stderr
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_FROM_ADDRESS: staging@example.test
+      MAIL_FROM_NAME: KajianKami
+    depends_on:
+      mailpit:
+        condition: service_started
+  db:
+    environment:
+      POSTGRES_DB: kk_staging
+  web:
+    image: kajiankami-staging-web:local
+    ports: !override
+      - "127.0.0.1:8098:80"
+  mailpit:
+    image: axllent/mailpit:v1.24.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks:
+      - frontend
+    environment:
+      MP_MAX_MESSAGES: "100"
+      MP_SMTP_DISABLE_RDNS: "true"
