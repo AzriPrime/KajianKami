@@ -14,10 +14,9 @@ class PublicDemo
             return $next($request);
         }
 
-        abort_unless($request->isMethodSafe() && $request->routeIs(
-            'home', 'events.index', 'events.show', 'mosques.index',
-            'mosques.show', 'media.logo', 'media.poster'
-        ), 404);
+        if ($request->routeIs('admin.verification.submit')) {
+            abort_if($request->allFiles() !== [], 422, 'Demo hanya memakai dokumen contoh bawaan.');
+        }
 
         $response = $next($request);
         $response->headers->set('X-Robots-Tag', 'noindex, nofollow');

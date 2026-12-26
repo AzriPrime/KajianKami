@@ -17,9 +17,13 @@
             <x-ui.card>
                 <form method="POST" action="{{ route('admin.verification.submit') }}" enctype="multipart/form-data" class="grid gap-5 sm:grid-cols-2">
                     @csrf
+                    @if(config('demo.enabled'))
+                        <div class="sm:col-span-2"><x-ui.alert>Untuk demo, sistem otomatis menyertakan contoh Kartu Tanda Penduduk dan Surat Keputusan Takmir Masjid. Lengkapi tautan peta untuk mengajukan verifikasi.</x-ui.alert></div>
+                    @else
                     <div class="sm:col-span-2"><x-ui.alert tone="warning">Selama uji coba, gunakan dokumen contoh. Jangan unggah dokumen asli.</x-ui.alert></div>
                     <x-ui.field name="ktp" type="file" label="Kartu Tanda Penduduk" accept=".jpg,.jpeg,.png" />
                     <x-ui.field name="sk_takmir" type="file" label="Surat Keputusan Takmir Masjid" accept=".pdf,.jpg,.jpeg,.png" />
+                    @endif
                     <div class="sm:col-span-2"><x-ui.field name="google_maps_url" type="url" label="Tautan Google Maps" :value="$organizer->google_maps_url" /></div>
                     <div class="sm:col-span-2"><x-ui.button type="submit">Ajukan verifikasi</x-ui.button></div>
                 </form>

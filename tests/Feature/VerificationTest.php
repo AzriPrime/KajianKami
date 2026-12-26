@@ -81,3 +81,18 @@ it('requires reasons for rejection and suspension', function () {
     $this->actingAs($super)->patch('/super-admin/organizers/'.$organizer->id.'/restore')->assertRedirect();
     expect($organizer->fresh()->verification_status)->toBe(VerificationStatus::Verified);
 });
+
+it('allows demo accounts and uses built-in verification documents only', function () {
+    config(['demo.enabled' => true]);
+    $this->get('/login')->assertOk();
+    $this->get('/register')->assertOk();
+    $owner = User::factory()->create();
+    $org = Organizer::factory()->create(['user_id' => $owner->id]);
+    $this->actingAs($owner)->post('/admin/verification/submit', syntheticEvidence())->assertStatus(422);
+    $this->post('/admin/verification/submit', ['google_maps_url' => syntheticEvidence()['google_maps_url']])
+        ->assertRedirect(route('admin.verification.show'));
+    $org->refresh();
+    foreach ([$org->ktp_path, $org->sk_takmir_path] as $path) {
+        expect(Storage::disk('verification')->get($path))->toContain('SIMULASI KAJIANKAMI');
+    }
+});

@@ -27,7 +27,13 @@ class VerificationController
     {
         $new = [];
         foreach (['ktp' => 'ktp', 'sk_takmir' => 'sk'] as $key => $folder) {
-            if ($request->hasFile($key)) {
+            if (config('demo.enabled')) {
+                $label = $key === 'ktp' ? 'Kartu Tanda Penduduk' : 'Surat Keputusan Takmir Masjid';
+                $path = $folder.'/demo-'.bin2hex(random_bytes(16)).'.txt';
+                $contents = "SIMULASI KAJIANKAMI — $label\nContoh untuk demonstrasi. Tidak berlaku sebagai dokumen resmi.";
+                abort_unless(Storage::disk('verification')->put($path, $contents), 500);
+                $new[$key] = $path;
+            } elseif ($request->hasFile($key)) {
                 $new[$key] = $request->file($key)->store($folder, 'verification');
             }
         }

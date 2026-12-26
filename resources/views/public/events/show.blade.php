@@ -11,9 +11,7 @@
     @endif
     @if($event->online_url)<p class="mt-3"><a class="text-brand-800 underline" rel="noopener noreferrer" target="_blank" href="{{ $event->online_url }}">Tautan online</a></p>@endif
     <div class="mt-5 flex flex-wrap gap-2">@foreach($event->categories as $category)<span class="rounded-full bg-brand-100 px-3 py-1 text-sm text-brand-900">{{ $category->name }}</span>@endforeach</div>
-    @unless(config('demo.enabled'))
-    <div class="share actions mt-6"><a class="text-brand-800 underline" href="{{ route('events.ics', $event->slug) }}">Tambahkan ke kalender</a><a class="text-brand-800 underline" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={{ rawurlencode($event->title.' '.route('events.show', $event->slug)) }}">Bagikan lewat WhatsApp</a></div>
-    @endunless
+    <div class="share actions mt-6"><a class="text-brand-800 underline" href="{{ route('events.ics', $event->slug) }}">Tambahkan ke kalender</a><a class="text-brand-800 underline" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={{ rawurlencode((config('demo.enabled') && !str_starts_with($event->title, '[Demo]') ? '[Demo] ' : '').$event->title.' '.route('events.show', $event->slug)) }}">Bagikan lewat WhatsApp</a></div>
     @if(auth()->user()?->role === \App\Enums\UserRole::SuperAdmin && $event->moderation_status === \App\Enums\ModerationStatus::Visible)
         <div class="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4">
             <p class="mb-2 text-sm font-semibold text-rose-800">Moderasi Super Admin</p>

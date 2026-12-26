@@ -29,7 +29,11 @@
                 @endforeach
             </ul>
         </aside>
-        <main id="konten" class="min-w-0 space-y-6">{{ $slot }}</main>
+        <main id="konten" class="min-w-0 space-y-6">
+            @if(config('demo.enabled'))
+                <x-ui.alert>Mode demo · Gunakan data contoh. Jangan unggah dokumen pribadi. Semua publikasi bersifat simulasi.</x-ui.alert>
+            @endif
+            {{ $slot }}</main>
     </div>
 </body>
 </html>

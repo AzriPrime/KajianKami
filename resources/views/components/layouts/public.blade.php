@@ -20,7 +20,6 @@
                     <a href="{{ route($route) }}" @if(request()->routeIs(str_replace('.index','.*',$route))) aria-current="page" @endif>{{ $label }}</a>
                 @endforeach
             </nav>
-            @unless(config('demo.enabled'))
             @guest
                 <a class="pill" href="{{ route('login') }}"><x-ui.icon name="user-round"/><span>Masuk<span class="long"> penyelenggara</span></span></a>
             @else
@@ -30,7 +29,6 @@
                     <x-ui.account-link />
                 @endif
             @endguest
-            @endunless
         </div>
     </header>
     @if(config('demo.enabled'))

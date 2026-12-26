@@ -19,7 +19,7 @@ class PublicCalendarController
             'UID:event-'.$event->id.'@kajiankami.local',
             'DTSTAMP:'.now()->utc()->format('Ymd\THis\Z'),
             'DTSTART:'.$event->starts_at->utc()->format('Ymd\THis\Z'),
-            'SUMMARY:'.$this->escape($event->title),
+            'SUMMARY:'.$this->escape((config('demo.enabled') && !str_starts_with($event->title, '[Demo]') ? '[Demo] ' : '').$event->title),
             'DESCRIPTION:'.$this->escape($event->organizer->name),
             'URL:'.route('events.show', $event->slug),
         ];

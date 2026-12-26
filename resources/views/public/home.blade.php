@@ -24,7 +24,7 @@
             @endforelse
         </div>
     </section>
-    @if(auth()->guest() && ! config('demo.enabled'))
+    @if(auth()->guest())
     <section class="invite">
         <div><h2>Punya jadwal kajian?</h2><p>Daftarkan organisasimu untuk membagikan jadwal kepada jemaah.</p></div>
         <a class="pill" href="{{ route('register') }}">Daftar penyelenggara <x-ui.icon name="arrow-right"/></a>
