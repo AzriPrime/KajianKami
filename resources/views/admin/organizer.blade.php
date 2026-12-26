@@ -24,9 +24,7 @@
             <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_contact_public" value="1" @checked(old('is_contact_public', $organizer?->is_contact_public))> Tampilkan kontak secara publik</label>
             <h2 class="form-title">Gambar profil dan lokasi</h2>
             <x-ui.field name="logo" type="file" label="Foto masjid atau logo (JPG/PNG/WebP, maksimal 2 MB)" hint="Gambar ini tampil pada kartu kajian dan profil. Gunakan foto mendatar dengan masjid di tengah." accept=".jpg,.jpeg,.png,.webp" />
-            <x-ui.field name="latitude" label="Lintang masjid" :value="$organizer?->latitude" />
-            <x-ui.field name="longitude" label="Bujur masjid" :value="$organizer?->longitude" />
-            <div class="sm:col-span-2"><x-ui.field name="google_maps_url" type="url" label="Tautan Google Maps" :value="$organizer?->google_maps_url" /></div>
+            <x-ui.field name="google_maps_url" type="url" label="Tautan Google Maps" :value="$organizer?->google_maps_url" />
             @if ($organizer)
                 <div class="sm:col-span-2"><x-ui.alert tone="warning">Selama uji coba, gunakan dokumen contoh. Jangan unggah dokumen asli.</x-ui.alert></div>
                 <x-ui.field name="ktp" type="file" label="Kartu Tanda Penduduk (JPG/PNG, maksimal 2 MB)" accept=".jpg,.jpeg,.png" />

@@ -1,5 +1,15 @@
 # KajianKami UI page and route inventory
 
+## Perubahan per 26 Desember 2026
+
+- `/` memakai [Serambi](UI_UX_Redesign_Handoff.md) pada staging. Tamu melihat Masuk dan Daftar. Akun aktif mendapat tautan verifikasi atau dasbor sesuai status. Ajakan mendaftar hilang setelah masuk.
+- `/kajian` memakai nama masjid pada kartu. Di `/masjid/{slug}` pemateri menjadi judul kartu kegiatan, dengan judul kajian sebagai cadangan. Detail publik mempertahankan topik. Dua halaman detail memuat komponen peta.
+- `/admin/organizer` dan `/admin/verification` memakai nama lengkap kedua bukti. `/admin/events/create` mengisi kontak dan peta dari profil. Formulir edit menampilkan peringatan untuk kegiatan terbit.
+- `/super-admin/users` dan `/super-admin/events` memakai baris ringkas serta dialog. Halaman kategori tetap pada tata letak sebelumnya. Super Admin juga dapat memoderasi dari direktori dan detail kajian.
+- Nama berkas pada inventaris di bawah merujuk gambar lama. Dua bukti terbaru hanya mencakup beranda.
+
+## Inventaris rute dan rujukan gambar awal
+
 **18 Desember 2026 WITA.** Source: running Blade implementation, `routes/web.php`, Fortify views, E-01–E-03 final contract and E-05 addition. The current UI is the E-06A interim baseline. Each pictured page has a desktop 1440×900 and mobile 390×844 full-page PNG in [`Current_UI_Screenshots/README.md`](Current_UI_Screenshots/README.md). The suffixes below identify both `-desktop.png` and `-mobile.png`.
 
 | Role / page | GET route (named route) | Blade template | Screenshot ID | Main interaction |
@@ -45,7 +55,7 @@
 | Interaction | Implementation | Design dependency |
 |---|---|---|
 | Directory filtering | Blade GET forms; server validation, query preservation, 12/page | Keep keys, reset and visible feedback |
-| GEO | `x-ui.geo-filter`, `resources/js/geo.js`; click requests browser position, manual pair and 1/5/10/25 km; server Haversine | Keep permission denied fallback, status live region, pairing and nearest labels |
+| GEO | `x-ui.geo-filter`, `resources/js/geo.js`; click requests browser position, hidden coordinate pair and 1/5/10/25 km; server Haversine | Keep permission denied fallback, status live region, pairing and nearest labels |
 | Forms | Blade POST + CSRF, method spoofing, Form Requests/Fortify, `old()` and error bag | Keep name attributes, multipart encoding, field errors and PRG success |
 | Auth | Fortify session flows, verified-email and active-user middleware | Keep protected redirects, status/error messaging and password reset |
 | State actions | Policy-gated controls on event detail and Super Admin review/moderation | Keep allowed transitions and mandatory reason fields |

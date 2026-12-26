@@ -1,5 +1,22 @@
 # KajianKami — Final Implementation Report
 
+## Ringkasan implementasi per 26 Desember 2026 WITA
+
+Gunakan [panduan penulis](Handoff_Agen_Penulis_Laporan.md) untuk memetakan bab, sumber dan gambar. Ringkasan ini menggantikan pernyataan status terdahulu di bawah tanpa mengubah kontrak yang disetujui.
+
+| Tahap | Hasil yang bisa dilaporkan |
+|---|---|
+| Fondasi dan kontrak | Laravel 13, PostgreSQL 18, Blade, Tailwind, Fortify. Lima tabel domain dan tiga tabel teknis. Tiga migrasi termasuk penambahan koordinat kegiatan. |
+| Fitur MVP | Jemaah anonim, satu pengelola per organisasi, verifikasi email dan organisasi terpisah, pengelolaan kegiatan, kategori dan moderasi. Lihat [cakupan](Feature_Completion_Report.md). |
+| Integrasi | Menurut [laporan deployment 20 Desember](deployment.md), domain utama dilayani melalui Cloudflare Tunnel, origin berpindah ke Kiri, email utama memakai Resend dan salinan terenkripsi diunggah ke R2. Pemeriksaan lokal 26 Desember mengonfirmasi layanan serta konfigurasi yang dijelaskan di [checklist](External_Integration_Checklist.md). |
+| Perubahan sesudah baseline | Dropdown wilayah, kartu padat dengan alamat, peta, pengisian awal kontak, penyederhanaan verifikasi, moderasi lewat detail dan dialog akun. Desain Serambi terakhir hanya berada di staging. |
+| Validasi | QA terisolasi lulus 40 tes Pest dengan 306 assertion, 10 skenario Chromium dan 1 GEO. Setelah perubahan visual, 7 tes Chromium terkait lulus di staging. [Rekap dan metodologi](Test_Report.md). |
+| Batas kesimpulan | Bukti operasi tidak menutup keputusan E-04, E-06 dan E-07. Origin utama masih dalam mode local. Putuskan privasi, kelola rahasia dan tutup [temuan operasional](Known_Issues.md) sebelum menggambarkan produk sebagai siap untuk data asli. |
+
+**Riwayat perubahan** · [Keputusan implementasi](Implementation_Decisions.md), [progres](Implementation_Progress.md), [UAT yang belum ditandatangani](UAT_Checklist.md).
+
+## Arsip laporan sebelum konsolidasi
+
 **Current-status note:** The 18 December “Remaining features and local infrastructure” section near the end supersedes earlier E-05 OPEN and pre-GEO test statements retained as dated history. See `Feature_Completion_Report.md` for the feature gate.
 
 **Later gate update, 18 Desember 2026 WITA:** The five current handoff reports (`Feature_Completion_Report.md`, `Local_Infrastructure_Verification_Report.md`, `Backend_Baseline.md`, `External_Integration_Checklist.md`, `UI_UX_Redesign_Handoff.md`) supersede earlier pending Uptime Kuma setup and older backup sample counts below. Initial admin setup was completed by Elephant. The `KajianKami local /up` Uptime Kuma monitor returned Up/200 OK in its first heartbeat. Full isolated gate regression passed 39 Pest tests/299 assertions and 8 Playwright tests (one conditional NFR skip); 44 route/form contract entries matched. A repeat synthetic encrypted backup restored 8 tables and 28/28 media references after concurrency and injected-failure checks. Public release and final E-06 acceptance remain pending.

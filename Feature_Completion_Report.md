@@ -1,5 +1,14 @@
 # Feature Completion Report — local MVP gate
 
+## Koreksi cakupan per 26 Desember 2026
+
+- Verifikasi menggunakan keberadaan dua berkas privat dan URL Google Maps yang valid. Nama lengkap pada UI adalah Kartu Tanda Penduduk dan Surat Keputusan Takmir Masjid. Gunakan berkas contoh. Lihat [VerificationEvidence](app/Support/VerificationEvidence.php).
+- Koordinat bukan syarat pengajuan saat ini. [Aturan profil](app/Http/Requests/StoreOrganizerRequest.php) masih memvalidasi pasangan bila diberikan. Pencarian radius melalui perangkat tetap tersedia. Konsekuensi cakupan dicatat dalam [rekonsiliasi](Contract_Reconciliation.md).
+- Pengurus dapat mengubah peta dan kontak kegiatan. Menyimpan perubahan kegiatan terbit langsung memperbarui publikasi. Super Admin dapat menyembunyikan dari direktori dan detail, serta membuka dialog moderasi dan akun.
+- Beranda Serambi merupakan kandidat staging. Hasil otomatis terakhir ada di [laporan tes](Test_Report.md). Status penerimaan manusia, produksi dan privasi dokumen tidak mengikuti kelulusan tes fitur.
+
+## Cakupan yang dinilai pada 18 Desember
+
 **18 Desember 2026 WITA. Status: FEATURE COMPLETE — LOCAL MVP, automated acceptance criteria verified.** This is a local feature gate, not public release, final UI/UX approval, human UAT acceptance, or final NFR-04 acceptance. Elephant's E-01–E-03 final file, E-05 GEO decision, and E-06A interim UI govern this baseline. Five domain tables remain; PostgreSQL 18/Docker Media Volume are retained. No Neon migration.
 
 | Acceptance area | Evidence actually checked | Gate |

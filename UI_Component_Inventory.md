@@ -1,5 +1,19 @@
 # KajianKami UI component and token inventory
 
+## Komponen tambahan per 26 Desember 2026
+
+| Komponen atau aset | Peran |
+|---|---|
+| [Serambi](resources/views/components/ui/serambi.blade.php) | Foto masjid dipotong dengan clipPath. Pilar, kisi dan lentera bersifat dekoratif. |
+| [Anyaman](public/images/anyaman.svg) dan [kubah](public/images/kubah.svg) | Pola latar dan siluet pada ajakan tamu. |
+| [Brand](resources/views/components/ui/brand.blade.php) | Logo PNG transparan pada identitas KajianKami. |
+| [Listing](resources/views/components/ui/listing.blade.php) | Baris ringkas dengan gambar profil atau gambar cadangan. Parameter mosqueContext mengubah hierarki saat masjid sudah diketahui. |
+| [Peta](resources/views/components/ui/map-embed.blade.php) | Tautan dan pratinjau berbasis kueri bila tersedia. Klik mengarah ke Google Maps. |
+| [Wilayah](resources/js/region.js) dan [GEO](resources/js/geo.js) | Pilihan kota mengikuti provinsi. Klik meminta lokasi perangkat, pasangan koordinat disimpan pada input tersembunyi. |
+| Dialog Super Admin | Elemen dialog native pada halaman akun dan moderasi kegiatan, beserta pengendali buka dan tutup di Blade. |
+
+## Inventaris komponen awal
+
 **18 Desember 2026 WITA.** All paths below are relative to repository root. Source is the current interim Blade/Tailwind implementation, not a final visual specification.
 
 | Component | File | Current API/role | Reuse in final redesign |
@@ -18,7 +32,7 @@
 
 `resources/css/app.css` imports Tailwind 4, scans views and defines `--color-brand-50 #f0f7f3`, `--color-brand-100 #d8eadf`, `--color-brand-600 #217551`, `--color-brand-700 #155d40`, `--color-brand-900 #123d2e`, `--color-ink #172d25`, and `--color-sand #f7f5ee`. Root `body` uses sand/ink, system sans font and a 3 px brand focus-visible outline. Existing templates also use Tailwind slate/rose/amber/emerald utilities and several direct class strings; map those to final tokens after visual direction is approved, while keeping form names and controller logic intact.
 
-`resources/js/geo.js` is the only dedicated frontend interaction module. It binds `[data-geo-filter]`, `[data-geo-current]`, `[data-geo-lat]`, `[data-geo-lon]` and `[data-geo-status]`, requests browser geolocation only after a click, writes six-decimal coordinates, and announces success/unavailable/denied text. Other interactions use native HTML GET/POST forms, links, CSS responsive utilities and server-rendered state.
+The original geolocation module is `resources/js/geo.js`. It binds `[data-geo-filter]`, `[data-geo-current]`, `[data-geo-lat]`, `[data-geo-lon]` and `[data-geo-status]`, requests browser geolocation only after a click, writes six-decimal coordinates, and announces success/unavailable/denied text. Other interactions use native HTML GET/POST forms, links, CSS responsive utilities and server-rendered state.
 
 ## Reuse candidates and component gaps
 

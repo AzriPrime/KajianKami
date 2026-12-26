@@ -59,8 +59,7 @@ test('synthetic organizer to public event workflow with review and moderation', 
     await page.goto('/admin/verification');
     await page.locator('input[name=ktp]').setInputFiles({ name: 'ktp-sintetis.png', mimeType: 'image/png', buffer: png });
     await page.locator('input[name=sk_takmir]').setInputFiles({ name: 'sk-sintetis.png', mimeType: 'image/png', buffer: png });
-    await page.locator('input[name=latitude]').fill('-5.147665');
-    await page.locator('input[name=longitude]').fill('119.432732');
+    await expect(page.locator('input[name=latitude], input[name=longitude]')).toHaveCount(0);
     await page.locator('input[name=google_maps_url]').fill('https://maps.google.com/?q=-5.147665,119.432732');
     await page.getByRole('button', { name: 'Ajukan verifikasi' }).click();
     await expect(page.getByText(/menunggu review Super Admin/)).toBeVisible();
@@ -118,7 +117,10 @@ test('synthetic organizer to public event workflow with review and moderation', 
     await expect(visitor.getByRole('heading', { name: eventTitle })).toBeVisible();
     const publicUrl = visitor.url();
     await expect(visitor.locator('body')).not.toContainText('081200000000');
-    await expect(visitor.getByRole('link', { name: 'Peta lokasi' })).toHaveAttribute('href', 'https://maps.google.com/?q=-5.147665,119.432732');
+    for (const name of ['Peta lokasi', 'Buka Peta lokasi di Google Maps']) {
+        await expect(visitor.getByRole('link', { name, exact: true })).toHaveAttribute('href', 'https://maps.google.com/?q=-5.147665,119.432732');
+    }
+    await expect(visitor.getByRole('button', { name: 'Take down' })).toHaveCount(0);
     const posterUrl = await visitor.getByRole('img', { name: `Poster ${eventTitle}` }).getAttribute('src');
     expect((await visitorContext.request.get(posterUrl)).status()).toBe(200);
     await expect(visitor.getByRole('link', { name: 'Bagikan lewat WhatsApp' })).toBeVisible();
@@ -129,13 +131,26 @@ test('synthetic organizer to public event workflow with review and moderation', 
     expect((await visitorContext.request.get(logoUrl)).status()).toBe(200);
 
     await reviewer.goto('/super-admin/events');
-    const card = reviewer.locator('article').filter({ hasText: eventTitle });
-    await card.locator('input[name=reason]').fill('Moderasi browser sintetis');
+    const openEvent = reviewer.locator('[data-open-dialog]').filter({ hasText: eventTitle });
+    await openEvent.click();
+    const card = reviewer.getByRole('dialog').filter({ hasText: eventTitle });
+    await card.getByRole('textbox', { name: /Alasan sembunyikan/ }).fill('Moderasi browser sintetis');
     await card.getByRole('button', { name: 'Sembunyikan' }).click();
     expect((await visitor.goto(publicUrl)).status()).toBe(404);
     expect((await visitorContext.request.get(posterUrl)).status()).toBe(404);
     await reviewer.goto('/super-admin/events');
-    await reviewer.locator('article').filter({ hasText: eventTitle }).getByRole('button', { name: 'Tampilkan kembali' }).click();
+    await openEvent.click();
+    await card.getByRole('button', { name: 'Tampilkan kembali' }).click();
+    expect((await visitor.goto(publicUrl)).status()).toBe(200);
+
+    await reviewer.goto(publicUrl);
+    await reviewer.getByLabel('Alasan take down').fill('Uji moderasi dari halaman detail');
+    await reviewer.getByRole('button', { name: 'Take down' }).click();
+    await expect(reviewer).toHaveURL(/\/kajian$/);
+    expect((await visitor.goto(publicUrl)).status()).toBe(404);
+    await reviewer.goto('/super-admin/events');
+    await openEvent.click();
+    await card.getByRole('button', { name: 'Tampilkan kembali' }).click();
     expect((await visitor.goto(publicUrl)).status()).toBe(200);
 
     await page.getByRole('button', { name: 'Kembali ke draft' }).click();

@@ -1,5 +1,9 @@
 # Local Infrastructure Verification Report
 
+**Pembaruan 26 Desember 2026 WITA.** Kiri kini melayani origin utama dan staging. Docker Desktop adalah lingkungan yang diuji pada bagian historis. [Panduan agen penulis laporan](Handoff_Agen_Penulis_Laporan.md) memuat bukti terbaru.
+
+## Baseline terdahulu
+
 **18 Desember 2026 WITA.** Local services and controlled backup are verified with synthetic data. This report does not approve public release or set a backup schedule, retention, RPO or RTO.
 
 | Check | Actual result | Limit |

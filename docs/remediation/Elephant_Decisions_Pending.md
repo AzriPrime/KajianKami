@@ -1,5 +1,7 @@
 # Keputusan Elephant yang tetap diperlukan
 
+**26 Desember 2026.** Arsip evaluasi. Gunakan [indeks konsolidasi](../../Handoff_Agen_Penulis_Laporan.md) untuk status implementasi dan keputusan terkini.
+
 **17 Desember 2026 WITA.** E-01, E-02, E-03 tetap APPROVED tanpa revisi; E-06A kini APPROVED untuk baseline UI interim. Lihat [amendemen Elephant](../../Elephant_Amendment_E06A_Interim_UI_UX.md), [register aktif](../../Elephant_Decisions_Required.md), dan [audit pending](../review/Elephant_Decisions_Pending.md). Pekerjaan fitur dapat berlanjut tanpa signoff visual final.
 
 | ID | Keputusan yang dibutuhkan | Batas saat ini |

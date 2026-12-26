@@ -12,8 +12,6 @@ class VerificationEvidence
     {
         return filled($organizer->ktp_path)
             && filled($organizer->sk_takmir_path)
-            && $organizer->latitude !== null
-            && $organizer->longitude !== null
             && GoogleMapsUrl::isValid($organizer->google_maps_url)
             && Storage::disk('verification')->exists($organizer->ktp_path)
             && Storage::disk('verification')->exists($organizer->sk_takmir_path);

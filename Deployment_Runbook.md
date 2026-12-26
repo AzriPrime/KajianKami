@@ -1,5 +1,21 @@
 # KajianKami deployment and recovery runbook — local MVP
 
+## Operasi per 26 Desember 2026 WITA
+
+Gunakan [deployment.md](deployment.md) untuk arsitektur, pemilihan konteks Kiri dan langkah pemulihan. Bagian lama di bawah hanya merekam tahap Docker Desktop. Jangan menggunakan instruksi start, stop atau migrasi lama pada host aktif.
+
+| Sasaran | Proyek | Pengecekan tanpa perubahan |
+|---|---|---|
+| Origin utama | `kajiankami` | `docker --context kiri ps --filter name=kajiankami-` dan HTTP lokal 8080 |
+| Staging | `kajiankami_staging` | `docker --context kiri ps --filter name=kajiankami_staging-`, HTTP lokal 8098, Mailpit 8025 |
+| Layanan WSL2 | Ubuntu 24.04 | `systemctl is-active cloudflared-kajiankami.service kajiankami-backup.timer` dan `systemctl list-timers kajiankami-backup.timer` |
+
+Jangan mempromosikan Serambi tanpa persetujuan. Periksa perubahan dalam container sebelum menggantinya. Cocokkan image dengan source dan simpan rencana pemulihan. Penggantian container dapat membuang salinan Blade dan aset sementara. Jangan hapus volume atau jalankan Pest pada kedua proyek tersebut.
+
+Status terakhir, risiko konfigurasi dan verifikasi pemulihan tercatat di [integrasi](External_Integration_Checklist.md) dan [Known_Issues.md](Known_Issues.md).
+
+## Arsip operasional Docker Desktop
+
 **Current mode: local MVP.** E-01–E-03 are approved and implemented. Public release remains blocked by E-04 privacy and operational release gates. This runbook does not authorize go-live.
 
 ## Local start and stop

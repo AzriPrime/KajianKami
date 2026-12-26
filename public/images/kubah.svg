@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 125" fill="#8e9e84">
+  <defs>
+    <path id="tower" d="M0 116 2 54-2 49V46H1V35H-1C-1 27 6 26 6 20V13H7V20C7 26 14 27 14 35H12V46H15V49L11 54 13 116Z"/>
+    <path id="dome" d="M-40 0H40V-6H36C52-41 10-44 1-66V-76H-1V-66C-10-44-52-41-36-6H-40Z"/>
+  </defs>
+  <path d="M0 122Q65 112 101 113H238Q284 115 340 122V125H0Z"/>
+  <use href="#tower" x="47"/><use href="#tower" x="280"/>
+  <use href="#tower" transform="translate(99 34) scale(.72)"/><use href="#tower" transform="translate(231 34) scale(.72)"/>
+  <use href="#dome" x="170" y="80"/>
+  <path d="M175 1a7 7 0 1 1-10 0 5.5 5.5 0 0 0 10 0Z"/>
+  <use href="#dome" transform="translate(80 99) scale(.42)"/><use href="#dome" transform="translate(260 99) scale(.42)"/>
+  <use href="#dome" transform="translate(122 95) scale(.5)"/><use href="#dome" transform="translate(218 95) scale(.5)"/>
+  <path d="M60 98H102V94H130V79H210V94H238V98H280V122H188V108Q188 96 170 88Q152 96 152 108V122H60Z"/>
+</svg>

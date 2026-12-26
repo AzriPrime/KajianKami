@@ -1,8 +1,8 @@
-@props(['event'=>null, 'mosque'=>null, 'index'=>0, 'geo'=>false])
+@props(['event'=>null, 'mosque'=>null, 'index'=>0, 'geo'=>false, 'mosqueContext'=>false])
 @php
     $organizer = $event?->organizer ?? $mosque;
     $image = $organizer->logo_path ? route('media.logo', $organizer->slug) : null;
-    $illustration = !$image || str_starts_with($organizer->logo_path, 'demo-mosques/');
+    $illustration = config('demo.enabled') || !$image || str_starts_with($organizer->logo_path, 'demo-mosques/');
     $caption = $illustration ? 'Ilustrasi masjid' : 'Gambar profil '.$organizer->name;
 @endphp
 @if($event)
@@ -11,11 +11,15 @@
             <img src="{{ $image ?? asset('images/masjid.webp') }}" loading="lazy" alt="{{ $caption }}" title="{{ $caption }}">
         </div>
         <div class="event-info">
-            <h3><a href="{{ route('events.show', $event->slug) }}">{{ $organizer->name }}</a></h3>
-            @if($event->speaker)
-                <p class="event-speaker"><x-ui.icon name="user-round"/>{{ $event->speaker }}</p>
+            @if($mosqueContext)
+                <h3><a href="{{ route('events.show', $event->slug) }}">{{ $event->speaker ?: $event->title }}</a></h3>
+            @else
+                <h3><a href="{{ route('events.show', $event->slug) }}">{{ $organizer->name }}</a></h3>
+                @if($event->speaker)
+                    <p class="event-speaker"><x-ui.icon name="user-round"/>{{ $event->speaker }}</p>
+                @endif
+                <p class="event-address"><x-ui.icon name="map-pin"/><span>{{ $organizer->address }}, {{ $organizer->city }}@if($geo) · {{ number_format($event->distance_km, 1, ',', '.') }} km @endif</span></p>
             @endif
-            <p class="event-address"><x-ui.icon name="map-pin"/><span>{{ $organizer->address }}, {{ $organizer->city }}@if($geo) · {{ number_format($event->distance_km, 1, ',', '.') }} km @endif</span></p>
             <time datetime="{{ $event->starts_at->toIso8601String() }}">
                 <x-ui.icon name="calendar-days"/>
                 {{ $event->starts_at->timezone('Asia/Makassar')->locale('id')->translatedFormat('D, j M Y · H:i') }} WITA
@@ -26,6 +30,16 @@
         </div>
         <x-ui.icon name="arrow-up-right"/>
     </article>
+    @if(auth()->user()?->role === \App\Enums\UserRole::SuperAdmin && $event->moderation_status === \App\Enums\ModerationStatus::Visible)
+        <details class="mt-1 px-2 text-sm">
+            <summary class="cursor-pointer font-medium text-rose-700 underline">Take down</summary>
+            <form method="POST" action="{{ route('super.events.hide', $event) }}" class="mt-2 flex flex-wrap gap-2">
+                @csrf @method('PATCH')
+                <input name="reason" required maxlength="2000" aria-label="Alasan take down" placeholder="Alasan take down" class="min-h-10 flex-1 rounded-lg border border-rose-300 bg-white px-3 text-sm">
+                <x-ui.button type="submit" variant="secondary">Take down</x-ui.button>
+            </form>
+        </details>
+    @endif
 @else
 <article class="entry">
     <img class="entry-image" src="{{ $image ?? asset('images/masjid.webp') }}" loading="lazy" alt="{{ $caption }}" title="{{ $caption }}">

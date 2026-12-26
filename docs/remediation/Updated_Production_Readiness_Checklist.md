@@ -1,5 +1,9 @@
 # Checklist kesiapan setelah remediation
 
+**26 Desember 2026.** Baca [status terbaru](../../Known_Issues.md), [integrasi](../../External_Integration_Checklist.md) dan [UAT](../../UAT_Checklist.md) sebelum mengutip daftar lama ini. Aktivasi layanan tidak menutup persetujuan E-04, E-06 atau E-07.
+
+## Arsip remediasi
+
 **17 Desember 2026 WITA.** `PASS` berarti bukti lokal sintetis tersedia; bukan izin go-live.
 
 | Gate | Status | Bukti/batas |

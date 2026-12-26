@@ -17,6 +17,7 @@ jobs:
       - name: Create isolated local configuration
         run: |
           cp .env.example .env
+          sed -i 's/^DB_DATABASE=.*/DB_DATABASE=kk_ci/' .env
           app_key="$(openssl rand -base64 32)"
           db_password="$(openssl rand -hex 24)"
           sed -i "s|^APP_KEY=.*$|APP_KEY=base64:$app_key|" .env
@@ -29,7 +30,7 @@ jobs:
       - name: Test Laravel and PostgreSQL
         run: |
           docker compose exec -T app php artisan route:list --except-vendor
-          docker compose exec -T app composer test
+          docker compose exec -T -e APP_ENV=testing app composer test
           docker compose exec -T app php artisan db:show
           docker compose exec -T app composer audit --locked --no-interaction
       - name: Test the compiled page in Chromium

@@ -1,5 +1,15 @@
 # Implementation decisions
 
+## Rilis demo publik, 26 Desember 2026 WITA
+
+Serambi aktif di [kajiankami.my.id](https://kajiankami.my.id) dengan izin khusus demo dan push main. Catatan sebelumnya tentang Serambi yang hanya tersedia di staging merupakan riwayat. E-04 untuk identitas asli serta penerimaan UAT dan NFR tetap terbuka.
+
+Produksi menggunakan APP_ENV=production dan PUBLIC_DEMO=true di .env lokal. Middleware PublicDemo hanya mengizinkan pembacaan direktori dan media publik dalam grup web. Kalender dan tautan berbagi disembunyikan. Jangan mematikan mode ini pada basis data berisi simulasi. Gunakan lingkungan bersih sebelum membuka layanan nyata.
+
+Impor transaksional menggunakan kolom publik terpilih dan media logos serta posters. Pemilik baru memakai alamat example.invalid dan sandi acak independen. Tidak ada akun superadmin yang disalin. Pemeriksaan SQL menemukan nol referensi dokumen identitas dan surat keputusan. Snapshot pg_dump pra-rilis berada sementara di /tmp/pre-serambi-2651.dump dalam container DB, daftar arsip terbaca, pemulihan belum diuji. Image sebelumnya bertag before-serambi-2651. Snapshot awal tidak memuat data demo.
+
+**Indeks 26 Desember 2026 WITA.** [Panduan agen penulis laporan](Handoff_Agen_Penulis_Laporan.md) · [hasil pengujian](Test_Report.md) · [keputusan terbuka](Elephant_Decisions_Required.md). Catatan disusun menurut tahap. Entri terakhir memuat rekonsiliasi untuk penulis.
+
 These are mechanical implementation details, not new product or architecture decisions. Elephant's locked decisions take precedence.
 
 | ID | Detail chosen without separate Elephant instruction | Reason and impact | Reversal |
@@ -60,3 +70,19 @@ New event form defaults to organizer contact and Google Maps link. Preserve per-
 ### Final local QA
 Include public fonts and images in Docker build context. Published edits keep publication status and explicitly warn of immediate changes. Assert directory membership using the event detail URL because one mosque can host several events. Local Kalsel fixture supports the renamed active test reviewer. Signed browser fixture additionally permits loopback 8097.
 Add opt-in `TRUSTED_PROXIES` middleware configuration in `bootstrap/app.php` (blank/disabled by default for local HTTP) and document `TRUSTED_PROXIES` and `SESSION_SECURE_COOKIE` in `.env.example` so Cloudflare Tunnel HTTPS termination works safely once approved and configured.
+Removed visible latitude/longitude inputs across organizer profile, verification submission, event form, Super Admin review (replaced with Google Maps link), and directory geo filter (kept hidden `near_lat`/`near_lon` populated by browser geolocation). Relaxed `VerificationEvidence::isComplete()` and `SubmitVerificationRequest` so KTP, SK Takmir, and a valid Google Maps URL satisfy verification without manual coordinates; DB columns remain intact.
+
+### Post-handoff QA isolation
+Require testing environment and an explicit test database name before Laravel test traits run. CI uses kk_ci. Keep /ui-preview restricted to local/testing. Allocate a writable Pest result cache at build time. Browser scenarios now exercise permission-based coordinates, verification without coordinate fields, both map links, moderation dialogs and direct detail takedown.
+
+### Staging visual review — Serambi
+Keep Earthen Luxe, Lora and DM Sans, the original mosque photo, navigation, CTA order and compact cards. Frame the photo with a custom SVG arch, openwork columns and pendants. Mask the repeating geometry near text and use a skyline only on the guest invitation. Decorative layers do not intercept clicks or enter the accessibility tree.
+
+
+### Rekonsiliasi 26 Desember 2026 WITA
+
+- Gunakan pengamatan per lingkungan. Penerapan sementara pada container staging tidak membuktikan rilis produksi maupun isi commit Git.
+- Git lokal kini di main pada 97c01fa. Hosting telah beralih ke Kiri menurut laporan operator dan konteks aktif. Perubahan ini dicatat sebagai kondisi operasional, tanpa mengubah keputusan arsitektur yang terkunci.
+- Gmail 8096 merupakan riwayat preview. Gunakan Mailpit untuk staging dan catat Resend sebagai konfigurasi utama. Hanya paket laporan yang sudah disaring boleh diserahkan ke penulis.
+- Formulir verifikasi meminta dokumen contoh dan tautan peta. UI tidak meminta koordinat manual. Perlu rekonsiliasi E-05 dan pencatatan keterbatasan data sebelum klaim layanan terdekat.
+- Serambi tetap di staging. Pertahankan label lingkungan pada ilustrasi laporan. Tidak ada perubahan persetujuan, rilis, domain, kredensial atau pengolahan identitas dari sesi dokumentasi.

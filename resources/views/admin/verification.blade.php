@@ -20,8 +20,6 @@
                     <div class="sm:col-span-2"><x-ui.alert tone="warning">Selama uji coba, gunakan dokumen contoh. Jangan unggah dokumen asli.</x-ui.alert></div>
                     <x-ui.field name="ktp" type="file" label="Kartu Tanda Penduduk" accept=".jpg,.jpeg,.png" />
                     <x-ui.field name="sk_takmir" type="file" label="Surat Keputusan Takmir Masjid" accept=".pdf,.jpg,.jpeg,.png" />
-                    <x-ui.field name="latitude" label="Lintang masjid" :value="$organizer->latitude" />
-                    <x-ui.field name="longitude" label="Bujur masjid" :value="$organizer->longitude" />
                     <div class="sm:col-span-2"><x-ui.field name="google_maps_url" type="url" label="Tautan Google Maps" :value="$organizer->google_maps_url" /></div>
                     <div class="sm:col-span-2"><x-ui.button type="submit">Ajukan verifikasi</x-ui.button></div>
                 </form>

@@ -1,1 +1,1 @@
-<a href="{{ route('home') }}" class="brand"><span><x-ui.icon name="book-open" /></span>KajianKami</a>
+<a href="{{ route('home') }}" class="brand"><span style="width: 48px; height: 48px; background: transparent; border-radius: 0; padding: 0; flex-shrink: 0; overflow: visible;"><img src="{{ asset('images/logo-kajiankami.png') }}?v=2" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;"></span>KajianKami</a>

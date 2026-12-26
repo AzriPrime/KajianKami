@@ -13,6 +13,7 @@
         <div class="flex gap-2"><x-ui.button type="submit">Cari</x-ui.button><a href="{{ route('events.index') }}" class="p-3 text-brand-800 underline">Reset</a></div>
     </form>
     <div class="results" id="hasil" tabindex="-1">
+    @if (session('status')) <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert> @endif
     @if($filterErrors->any()) <x-ui.alert tone="warning">Filter tidak valid: {{ $filterErrors->first() }}</x-ui.alert> @endif
     <div class="listing">@forelse ($events as $event)
         <x-ui.listing :event="$event" :geo="$geoActive" :index="$loop->index" />

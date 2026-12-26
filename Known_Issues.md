@@ -1,16 +1,20 @@
-# KajianKami known issues and open gates
+# KajianKami · Risiko dan pekerjaan terbuka
 
-| ID | Status | Scope / next owner action |
+## Rilis demo publik, 26 Desember 2026 WITA
+
+Serambi aktif di [kajiankami.my.id](https://kajiankami.my.id) dengan izin khusus demo dan push main. Catatan sebelumnya tentang Serambi yang hanya tersedia di staging merupakan riwayat. E-04 untuk identitas asli serta penerimaan UAT dan NFR tetap terbuka.
+
+Produksi menggunakan APP_ENV=production dan PUBLIC_DEMO=true di .env lokal. Middleware PublicDemo hanya mengizinkan pembacaan direktori dan media publik dalam grup web. Kalender dan tautan berbagi disembunyikan. Jangan mematikan mode ini pada basis data berisi simulasi. Gunakan lingkungan bersih sebelum membuka layanan nyata.
+
+Status 26 Desember 2026 WITA. Lihat [bukti dan batas verifikasi](Handoff_Agen_Penulis_Laporan.md).
+
+| Prioritas | Temuan | Tindakan dan bukti penyelesaian |
 |---|---|---|
-| E-04 | BLOCKED | Elephant must decide real KTP/SK privacy basis, notice, retention/deletion across backups and public release. Synthetic evidence only. |
-| E-05 | APPROVED; LOCAL TESTS PASS | GEO with browser/manual coordinates, four radii, Haversine, alternate event location and denied-permission fallback passed Pest/Playwright. Final visual/NFR signoff remains E-06. |
-| E-06A | APPROVED INTERIM | Figma is the interim UI source; keep current UI and make feature-supporting adjustments via Blade components/tokens. Final visual approval does not block implementation. |
-| E-06 remainder | OPEN FINAL ACCEPTANCE | NFR-04 is **Preliminary Local Verification Passed; Final Acceptance Pending** per Elephant. Final redesign/signoff, post-redesign visual regression, usability/human UAT, and NFR-04 method/dataset/signoff remain open. Current UI is interim. |
-| E-07 | BLOCKED | Git remote/branch/reviewer, operating owner and startup policy. No commit or push has occurred. |
-| OPS-01 | PARTIAL | R2, Cloudflare tunnel, Resend production mail and backup timer need credentials/approved production configuration. Local backup/restore works. |
-| OPS-02 | LOCAL VERIFIED; PRODUCTION PARTIAL | Quiesced backup rejects concurrent invocation; injected failure restored HTTP; encrypted restore passed with 8 tables and 24/24 synthetic media references. Operator must pause any external/CLI writer; schedule, R2, retention and recovery policy still need E-04/E-07 before live data. |
-| OPS-03 | LOCAL PARTIAL | Docker/Compose restart and health checks configured. Windows logon task registered and manual run result 0; no actual reboot/logon trigger test per Elephant. Remote CI and operational owner remain E-07. |
-| UAT-01 | PARTIAL | Expanded automation passes 39 Pest tests/302 assertions and 10 Playwright tests (plus 1/1 populated GEO on 8082), including synthetic end-to-end workflow. Gmail SMTPS send verified on preview `8096` and user #62 verified email on 2026-12-19. Human acceptance and final visual design remain open. See `UAT_Checklist.md` and `Implementation_Progress.md`. |
-| PREVIEW-CAT | NOTE | Preview DB `kk_design` (`8096`) currently has 1 category (`categories=1`), unlike the root DB (4 generic categories). Seed extra categories if testing multi-category filter UX in UAT. |
-
-The previous E-01–E-03 missing-specification issue is closed by the approved root contract and completed migrations. Do not put real identity documents or public traffic on this local MVP before E-04 and release gates close.
+| Segera · E-04 | Deployment dilaporkan aktif sebelum ada bukti persetujuan privasi final. | Elephant perlu menentukan pembatasan akses dan penerimaan dokumen. Jangan gunakan identitas asli. Putuskan pemberitahuan, dasar pemrosesan, akses, retensi, penghapusan dan kedaluwarsa backup. |
+| Segera · kredensial | Agen terdahulu melaporkan kunci Resend dan pasangan akses R2 pernah dibagikan di chat. | Operator merotasi, menguji kredensial pengganti, mencabut yang lama dan meninjau aktivitas. Catat hasil tanpa nilai rahasia. Simpan salinan kunci privat age secara offline. |
+| Tinggi · konfigurasi | Origin 8080 memakai APP_ENV=local meski debug mati. Ketiga rute contoh memberi 200 lokal. Akses lewat internet tidak diperiksa ulang. | Tinjau APP_ENV produksi, pembatasan proxy tepercaya dan cache rute sebelum rilis yang disetujui. Uji 404 untuk ketiga rute serta HTTPS, sesi dan tautan bertanda tangan. |
+| Tinggi · data uji | Menurut agen sebelumnya, RefreshDatabase pernah mengosongkan staging dan data contoh dipulihkan. | Pakai DB terisolasi. Pengaman TestCase baru sudah diuji di QA. Jangan mengandalkan pengaman pada image lama atau untuk perintah migrasi langsung. |
+| GEO | Input manual hilang dan verifikasi tidak mewajibkan koordinat. Hanya 7 dari 30 masjid staging memiliki lintang. | Selaraskan E-05, tetapkan sumber titik untuk profil baru dan periksa hasil bila izin ditolak atau titik tidak tersedia. |
+| Media | Sebagian foto merupakan ilustrasi regional. | Validasi kecocokan, atribusi dan lisensi per berkas sebelum publikasi. |
+| E-06 | Serambi masih staging. Pengujian otomatis tidak memenuhi penerimaan manusia. | Jalankan [UAT](UAT_Checklist.md), audit aksesibilitas dan visual, sepakati beban serta kriteria NFR-04. |
+| E-07 | Migrasi Kiri dan timer dilaporkan aktif. Bukti reboot, restore R2 terkini dan CI jarak jauh belum ada. | Tetapkan pemilik operasi, RPO/RTO, kebijakan retensi, uji reboot dan restore terpisah. Minta persetujuan perubahan Git dan rilis. |

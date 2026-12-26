@@ -2,6 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 
+it('rejects non-test database names before refreshing tables', function () {
+    foreach (['kk_staging', 'kk_design', 'kajiankami'] as $database) {
+        expect(fn () => Tests\TestCase::assertIsolated('testing', $database))->toThrow(RuntimeException::class);
+    }
+    expect(fn () => Tests\TestCase::assertIsolated('production', 'kk_ci'))->toThrow(RuntimeException::class);
+});
+
 it('boots Laravel and renders the foundation Blade page', function () {
     $this->withoutVite();
 

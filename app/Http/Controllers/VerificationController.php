@@ -44,7 +44,7 @@ class VerificationController
                 $organizer->forceFill($input);
                 if (! VerificationEvidence::isComplete($organizer)) {
                     throw ValidationException::withMessages([
-                        'evidence' => 'Kartu Tanda Penduduk, Surat Keputusan Takmir Masjid, koordinat, dan tautan Google Maps wajib lengkap sebelum pengajuan.',
+                        'evidence' => 'Kartu Tanda Penduduk, Surat Keputusan Takmir Masjid, dan tautan Google Maps wajib lengkap sebelum pengajuan.',
                     ]);
                 }
 

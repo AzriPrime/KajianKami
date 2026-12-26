@@ -1,5 +1,16 @@
 # Current UI screenshots — synthetic local baseline
 
+## Bukti Serambi pada staging 8098 · 26 Desember 2026 WITA
+
+| Beranda | Ukuran viewport | Berkas halaman penuh |
+|---|---|---|
+| [Desktop](serambi-staging-desktop.png) | 1440 × 1000 | 1440 × 1842 piksel |
+| [Ponsel](serambi-staging-mobile.png) | 390 × 1000, skala 2 | 780 × 4216 piksel |
+
+Gambar ini diambil sebagai tamu. Nama masjid merujuk data publik, jadwal dan pemateri berupa contoh. Gambar profil dapat berupa ilustrasi regional. Gunakan [panduan laporan](../Handoff_Agen_Penulis_Laporan.md) untuk keterangan gambar.
+
+## Arsip awal · 18 Desember 2026
+
 Captured at 1440×900 desktop and 390×844 mobile against isolated audit Compose on 18 Desember 2026 WITA. Full-page PNGs. Fixture accounts and content use `@example.test` and synthetic labels; the generated password and reset token were held only in process memory.
 The 419 and 500 images are rendered Blade templates; no runtime fault was induced. 403 and 404 are live HTTP responses. These images record the interim E-06A UI, not approved final design.
 

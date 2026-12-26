@@ -1,19 +1,21 @@
 import { expect, test } from '@playwright/test';
 
-test('manual GEO search keeps coordinates and radius on mobile', async ({ page }) => {
+test('device GEO search keeps coordinates and radius on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/kajian');
-    await page.getByRole('spinbutton', { name: 'Lintang' }).fill('-5.147665');
-    await page.getByRole('spinbutton', { name: 'Bujur' }).fill('119.432732');
+    await page.context().grantPermissions(['geolocation']);
+    await page.context().setGeolocation({ latitude: -5.147665, longitude: 119.432732 });
+    await page.getByRole('button', { name: 'Gunakan lokasi perangkat' }).click();
+    await expect(page.locator('[data-geo-lon]')).toHaveValue('119.432732');
     await page.getByRole('combobox', { name: 'Radius' }).selectOption('5');
     await page.getByRole('button', { name: 'Cari' }).click();
     await expect(page).toHaveURL(/near_lat=-5\.147665/);
-    await expect(page.getByRole('spinbutton', { name: 'Lintang' })).toHaveValue('-5.147665');
+    await expect(page.locator('[data-geo-lat]')).toHaveValue('-5.147665');
     await expect(page.getByRole('combobox', { name: 'Radius' })).toHaveValue('5');
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 
-test('denied browser location leaves manual and city fallback usable', async ({ page }) => {
+test('denied browser location leaves city fallback usable', async ({ page }) => {
     await page.addInitScript(() => {
         Object.defineProperty(navigator, 'geolocation', {
             configurable: true,

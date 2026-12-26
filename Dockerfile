@@ -19,7 +19,7 @@ COPY --chown=www-data:www-data . .
 COPY --from=assets --chown=www-data:www-data /app/public/build ./public/build
 RUN install -d -o www-data -g www-data bootstrap/cache storage/app/media \
     storage/framework/cache/data storage/framework/sessions storage/framework/views \
-    storage/framework/testing/disks storage/logs \
+    storage/framework/testing/disks storage/logs vendor/pestphp/pest/.temp \
     vendor/pestphp/pest-plugin-mutate/.temp/pest-mutate-cache /var/www/.composer/cache \
     && install -m 0644 /dev/null .env \
     && composer install --no-interaction --prefer-dist \

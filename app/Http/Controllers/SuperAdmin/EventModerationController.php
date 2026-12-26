@@ -23,6 +23,10 @@ class EventModerationController
     {
         $input = $request->validate(['reason' => ['required', 'string', 'max:2000']]);
         $this->transition($event, $request, ModerationStatus::Visible, ModerationStatus::Hidden, $input['reason']);
+        $previousPath = (string) parse_url(url()->previous(), PHP_URL_PATH);
+        if (str_starts_with($previousPath, '/kajian/')) {
+            return redirect()->route('events.index')->with('status', 'Kegiatan disembunyikan.');
+        }
         return back()->with('status', 'Kegiatan disembunyikan.');
     }
 

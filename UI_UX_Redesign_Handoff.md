@@ -1,5 +1,27 @@
 # UI/UX Redesign Handoff
 
+## Serambi · usulan visual staging, 26 Desember 2026 WITA
+
+[Desktop](Current_UI_Screenshots/serambi-staging-desktop.png) · [Ponsel](Current_UI_Screenshots/serambi-staging-mobile.png) · [Buka staging](http://127.0.0.1:8098/)
+
+Desain dikerjakan langsung di Blade, Tailwind dan CSS. Acuan visual berupa geometri Islam, pola gelap bertingkat, siluet masjid dan lengkung arsitektur. Foto masjid lama dipertahankan. Bingkai setengah lingkaran horizontal diganti bukaan lengkung berpilar, detail anyaman dan lentera pada SVG. Pola memudar di dekat teks. Siluet kubah hanya menghias ajakan mendaftar bagi tamu.
+
+| Token Earthen Luxe | Warna | Pemakaian |
+|---|---|---|
+| Alabaster | `#EAE7E2` | Bidang netral dan garis bingkai |
+| Silken | `#D0C2B5` | Ornamen lengkung dan lentera |
+| Moss | `#8E9E84` | Pola dan aksen |
+| Smoked Taupe | `#7D6F62` | Aksen sekunder |
+| Dark Juniper | `#37473D` | Hero, tombol utama, footer |
+| Onyx | `#222222` | Teks utama |
+| Warm White | `#FAF9F6` | Dasar halaman |
+
+Judul memakai Lora dan isi memakai DM Sans. Pada desktop, judul dan dua tombol di kiri, foto di kanan. Pada layar hingga 780 piksel, teks dan tombol mendahului foto. Kartu tetap horizontal. [Sumber CSS](resources/css/app.css) dan [komponen Serambi](resources/views/components/ui/serambi.blade.php) menjadi acuan implementasi.
+
+**Batas versi.** Origin 8080 masih memakai foto dengan bingkai lama. Serambi tersedia di source lokal dan container staging 8098. Belum ada sinkronisasi Figma, promosi produksi atau persetujuan visual akhir pada iterasi ini.
+
+## Arahan awal 18 Desember 2026
+
 **Preparation status: READY FOR FINAL UI/UX REDESIGN.** This authorizes design work from the documented baseline; Elephant's final visual direction still governs implementation and acceptance.
 
 **18 Desember 2026 WITA. Current UI is interim under Elephant Amendment E-06A.** No visual redesign was performed in this gate. Figma/current screens remain the interim source until Elephant approves the final design.
@@ -8,7 +30,7 @@
 
 - Keep the E-01–E-03 named routes, field keys, server-side authorization and five-table domain, plus the E-05 GEO GET keys `near_lat`, `near_lon`, `radius` and alternate event coordinate pair. Never move business validation into browser-only code.
 - Preserve registration/email verification, organizer verification with private evidence, Super Admin review, event state/moderation, anonymous directory access, guarded media, share/ICS and dashboard counts.
-- Preserve browser permission denial and manual/city fallback, four radius choices, distance labels, no horizontal overflow, keyboard focus and readable contrast. Browser location is used only on a visitor action; the GET submit transmits the coordinates.
+- Preserve browser permission denial and city fallback after permission denial, four radius choices, distance labels, no horizontal overflow, keyboard focus and readable contrast. Browser location is used only on a visitor action; the GET submit transmits the coordinates.
 - Use existing reusable Blade components in `resources/views/components`, design tokens in `resources/css/app.css`, and the small `resources/js/geo.js` module. Avoid hardcoded style changes that couple design to business logic.
 
 ## Final design acceptance work

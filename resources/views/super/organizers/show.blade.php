@@ -4,7 +4,7 @@
     <x-ui.card class="space-y-3">
         <p>Status: <strong>{{ $organizer->verification_status->value }}</strong></p>
         <p>Pemilik: {{ $organizer->user->name }} · {{ $organizer->city }}</p>
-        <p>Lokasi: {{ $organizer->latitude }}, {{ $organizer->longitude }}</p>
+        @if ($organizer->google_maps_url) <p><a href="{{ $organizer->google_maps_url }}" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline">Buka tautan Google Maps</a></p> @endif
         @if ($organizer->logo_path) <img class="max-h-28 rounded-xl" src="{{ route('super.media.logo', $organizer) }}" alt="Logo {{ $organizer->name }}"> @endif
         @if ($organizer->ktp_path) <a href="{{ route('super.organizers.document', [$organizer, 'ktp']) }}" class="block text-brand-700 underline">Unduh Kartu Tanda Penduduk</a> @endif
         @if ($organizer->sk_takmir_path) <a href="{{ route('super.organizers.document', [$organizer, 'sk_takmir']) }}" class="block text-brand-700 underline">Unduh Surat Keputusan Takmir Masjid</a> @endif

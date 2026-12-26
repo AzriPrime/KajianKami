@@ -1,5 +1,9 @@
 # Backend Baseline before final UI/UX redesign
 
+**Pembaruan 26 Desember 2026 WITA.** Persyaratan verifikasi dan interaksi GEO berubah. Lihat [rekonsiliasi](Contract_Reconciliation.md). [Panduan agen penulis laporan](Handoff_Agen_Penulis_Laporan.md) memuat bukti terbaru.
+
+## Baseline terdahulu
+
 **18 Desember 2026 WITA.** Keep this functional baseline while redesigning Blade/Tailwind. E-06A allows the current interim UI; final redesign must not alter business rules without a separately reviewed contract change.
 
 - Stack: Laravel 13/PHP 8.4, PostgreSQL 18 local, Fortify, Policies, Blade/Tailwind 4, Nginx/PHP-FPM, Docker Compose. Five domain tables (`users`, `organizers`, `events`, `categories`, `event_categories`) plus `migrations`, `sessions`, `password_reset_tokens`.

@@ -4,21 +4,30 @@ Mark a case complete only after a human test on an approved implementation. Use 
 
 | Case | Expected user outcome | Status |
 |---|---|---|
-| UAT-00 | Local health page and UI preview load on desktop/mobile (320/390/768/1024/1440 px) | Automated 60/60 responsive checks (8096 & 8097) and `/up` 200 pass; human review pending |
-| UAT-01 | Admin registers, verifies email, logs in and out, resets password | Email verification confirmed via Gmail SMTP on 8096 (`SMTP_SEND_OK` + user #62 verified 2026-12-19); full human reset/login/logout pass pending |
+| UAT-00 | Kunjungi beranda dan /up di staging. Pastikan tiga URL /ui-preview ditolak di staging. Tinjau terpisah penyimpangan origin 8080. | 8098 memberi 404 pada rute contoh. Perlu uji manusia |
+| UAT-01 | Daftar dengan alamat contoh, buka email di Mailpit, verifikasi, keluar, minta reset, masuk dengan sandi baru. | Alur Mailpit pernah lulus. Resend perlu bukti tersendiri. UAT tertunda |
 | UAT-02 | Admin creates exactly one mosque profile and edits allowed fields | Automated Playwright/Pest pass; human review pending |
 | UAT-03 | Admin submits synthetic KTP/SK (full Indonesian labels) and Google Maps location | Automated Playwright/Pest pass; human review pending |
 | UAT-04 | Super Admin privately reviews, rejects with reason or approves | Automated Playwright/Pest pass; human review pending |
 | UAT-05 | Pending/rejected admin can draft but cannot publish; verified can publish | Automated Playwright/Pest pass; human review pending |
 | UAT-06 | Suspended organizer and hidden event disappear from public results | Automated Playwright/Pest pass; human review pending |
 | UAT-07 | Admin creates, edits (published edit warns immediate change), cancels, and soft-deletes an event; slug remains stable | Automated Playwright/Pest pass; human review pending |
-| UAT-08 | Anonymous visitor searches/filters mosque and kajian directories with pagination and Kalimantan/3-city dropdowns | Automated checks pass (10 unique addresses per city on 8096; note: `kk_design` currently has 1 category); human review pending |
+| UAT-08 | Cari per provinsi, kota, tanggal dan kategori. Uji reset, hasil kosong dan paginasi. | Staging berisi empat kategori dan sepuluh profil per wilayah. Jumlah jadwal dinamis. UAT tertunda |
 | UAT-09 | Direct foreign/private URLs are denied; KTP/SK never appear as public assets | Pest role/tenant/media checks and direct `/storage/` 404 pass; human review pending |
-| UAT-10 | Backup and isolated restore recover synthetic DB/media | Automated encrypted local restore passed (8 tables, 28/28 media refs); human review pending |
+| UAT-10 | Pulihkan salinan terenkripsi ke proyek terisolasi, cocokkan tabel dan berkas dengan manifest. | Laporan lokal terdahulu memuat uji 24 dan 28 referensi pada putaran berbeda. Restore dari R2 belum dibuktikan |
 | UAT-11 | 20 concurrent search requests meet the approved 3-second metric | Exploratory k6 on fresh QA 8097: 60/60 HTTP 200, avg 303.77 ms, p95 429.72 ms, max 435.58 ms; final method/dataset and human signoff pending E-06 |
-| UAT-12 | GEO nearest search: browser permission granted/denied, manual coordinates, 1/5/10/25 km radii, alternate event coordinates, combined filters | Automated Pest GEO + Playwright GEO pass (including populated stack 8082); human review pending |
-| UAT-13 | Earthen Luxe redesign: mosque-first compact rows (image, mosque name, date, speaker, address), guest Masuk/Daftar nav, signed-in verification/dashboard nav | Automated Playwright checks pass at 320–1440 px; final visual/human acceptance pending E-06 |
+| UAT-12 | Izinkan lokasi, uji radius 1/5/10/25 km dan urutan jarak, tolak izin lalu pilih kota. Bandingkan profil tanpa koordinat dengan profil bertitik. | UI tidak meminta koordinat manual. Tes perangkat dan fallback otomatis lulus. UAT tertunda |
+| UAT-13 | Periksa Serambi, keterbacaan pola, urutan fokus, dua tombol utama, enam kartu bila data tersedia, dan kondisi tamu atau masuk. | 7 tes terkait lulus. Penerimaan visual dan aksesibilitas tertunda |
+| UAT-14 | Bandingkan judul kartu direktori dan profil masjid. Pastikan kedua tautan peta menunjuk tujuan yang sama dan jadwal daring tetap bisa dibaca. | Uji tautan otomatis lulus. Ketepatan tujuan perlu uji manusia |
+| UAT-15 | Terbitkan, ubah kegiatan terbit, sembunyikan melalui dialog dan detail, pulihkan lalu tarik kembali. Periksa direktori publik, poster dan alasan moderasi. | Alur otomatis lulus di QA. Uji manusia juga perlu mencoba tombol direktori dan dialog akun |
+| UAT-16 | Buat kegiatan, periksa nilai awal peta dan kontak, ubah keduanya, lalu pastikan kontak tidak muncul sebelum izin diberikan. | Nilai awal dan privasi diuji otomatis. UAT tertunda |
 
-Latest automated baseline (18–19 Desember 2026 WITA): 79 PHP files linted, Pest **39/39 (302 assertions)**, Playwright Chromium **10/10** on QA 8097 plus populated GEO **1/1** on 8082, Composer locked audit and `npm audit --omit=dev` reported 0 advisories in scope. Preview stack `8096` verified Gmail SMTPS send (`kajiankami913@gmail.com`) and all 7 public/auth routes return HTTP 200.
+## Cara mencatat penerimaan
 
-All rows above remain unaccepted as **human UAT** until a reviewer executes the synthetic workflow. Automated evidence is recorded separately in `Test_Report.md` and `Implementation_Progress.md`.
+Gunakan [staging](http://127.0.0.1:8098/) dan [Mailpit](http://127.0.0.1:8025/). Semua skenario masih menunggu penerimaan manusia. Isi satu baris per percobaan dan catat regresi pada revisi yang diuji. Hindari identitas asli dan tangkapan layar yang memuat tautan autentikasi.
+
+| Kasus | Tanggal WITA | Penguji dan peran | Revisi, perangkat, browser | Hasil aktual dan bukti aman | Keputusan dan tindak lanjut |
+|---|---|---|---|---|---|
+| — | — | — | — | — | Belum dinilai |
+
+Lihat [hasil otomatis terpisah](Test_Report.md). Pengujian beban dan pemulihan hanya dijalankan di lingkungan terisolasi.

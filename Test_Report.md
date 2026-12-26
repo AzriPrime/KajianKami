@@ -1,5 +1,28 @@
 # KajianKami test report
 
+## Rilis demo publik, 26 Desember 2026 WITA
+
+Serambi aktif di [kajiankami.my.id](https://kajiankami.my.id) dengan izin khusus demo dan push main. Catatan sebelumnya tentang Serambi yang hanya tersedia di staging merupakan riwayat. E-04 untuk identitas asli serta penerimaan UAT dan NFR tetap terbuka.
+
+HTTPS memberi 200 pada /, /kajian, /masjid dan /up. /register, /login, /admin/verification dan /ui-preview memberi 404. Origin memberi 200 untuk 30 detail masjid dan 30 detail kajian dengan label demo serta 60 media (39 JPEG dan 21 PNG). Playwright Edge pada 390 dan 1440 px menampilkan enam kartu beranda, label demo, tanpa tautan masuk atau daftar dan tanpa overflow horizontal. Lint PHP middleware lulus. Pest penuh tidak diulang untuk rilis ini.
+
+## Hasil yang digunakan untuk laporan per 26 Desember 2026 WITA
+
+| Tahap dan objek uji | Hasil teramati | Cakupan dan keterbatasan |
+|---|---|---|
+| Regresi sebelum perubahan GEO dan moderasi terbaru | 39/39 Pest, 302 assertion | Riwayat lokal. Hasil 38/39 yang dilaporkan kemudian di staging dipengaruhi rute contoh 404. Jangan menjalankan Pest di staging. |
+| QA setelah perubahan GEO, moderasi dan pengaman database | 40/40 Pest, 306 assertion, 18,19 detik | Proyek kajiankami_audit_regression, DB kk_regression, APP_ENV=testing. Uji tambahan menguji fungsi penolakan nama basis data dan lingkungan tanpa membuka koneksi ke DB terlindungi. |
+| Chromium QA 8097 | 10/10 dalam 12,5 detik | Navigasi, filter lokasi perangkat dan penolakan izin, pendaftaran, verifikasi via fixture, moderasi, peta, kalender, media, kontak privat, kembali ke draf. |
+| Chromium GEO 8082 | 1/1 dalam 1,4 detik | 15 kegiatan simulasi, radius 1 km, desktop dan ponsel. Uji render, bukan pengukuran beban. |
+| Serambi, staging 8098 | 7/7 Playwright dalam 2,7 detik | Subset foundation dan geo-ui, dua halaman contoh dikecualikan. Kedua tombol hero menuju direktori yang benar pada 390 dan 1440 piksel. Pest tidak diulang untuk perubahan visual. |
+| Pemeriksaan responsif Serambi | 5 halaman × 15 lebar, 320–1920 piksel | Beranda, dua direktori, masuk, daftar. Tidak teramati overflow horizontal atau galat halaman di Chromium. Aset SVG, foto dan font dapat diakses. Pemeriksaan otomatis ini tidak mengukur kepuasan pengguna. |
+| Uji beban lokal terdahulu | 20 pengguna virtual × 3 iterasi, 60/60 respons berhasil, 120/120 pemeriksaan | 1.200 kegiatan terbit tambahan dan 1 draf. Rata-rata 303,77 ms, p95 429,72 ms, maksimum 435,58 ms. Ini hasil eksplorasi terdahulu pada loopback. E-06 masih terbuka. |
+| Pemeriksaan baca-saja 26 Desember | HTTP 200 untuk kedua beranda lokal. Tiga URL contoh 200 pada 8080 dan 404 pada 8098 | Status domain eksternal, restore R2, pengiriman Resend, reboot dan UAT manusia tidak diuji ulang. |
+
+Rujukan kode pengujian meliputi [Foundation](tests/Feature/FoundationTest.php), [pengaman](tests/TestCase.php), [alur sintetis](tests/e2e/synthetic-workflow.spec.js), [GEO UI](tests/e2e/geo-ui.spec.js) dan [GEO berisi data](tests/e2e/geo-nfr.spec.js). Hasil lint PHP 79 berkas dan audit dependensi awal tercatat di [progres](Implementation_Progress.md). Jangan menggabungkan jumlah tes lintas revisi. Simpan bukti penerimaan terpisah di [UAT](UAT_Checklist.md).
+
+## Arsip pengujian awal
+
 **17 Desember 2026 (WITA), updated after recovery.** All identity data in tests are synthetic. Feature tests ran only in isolated Compose project `kajiankami-schema-check` with separate database/media volumes.
 
 | Check | Actual result |

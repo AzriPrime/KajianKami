@@ -8,9 +8,10 @@
                 <a class="pill outline-link" href="{{ route('mosques.index') }}">Lihat masjid <x-ui.icon name="arrow-up-right"/></a>
             </div>
         </div>
-        <img src="/images/masjid.webp" alt="" fetchpriority="high">
+        <x-ui.serambi />
     </section>
     <section class="upcoming">
+        @if (session('status')) <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert> @endif
         <div class="section-head">
             <h2>Kajian mendatang</h2>
             <a href="{{ route('events.index') }}">Lihat semua <x-ui.icon name="arrow-right"/></a>
@@ -23,17 +24,10 @@
             @endforelse
         </div>
     </section>
+    @if(auth()->guest() && ! config('demo.enabled'))
     <section class="invite">
-        @guest
         <div><h2>Punya jadwal kajian?</h2><p>Daftarkan organisasimu untuk membagikan jadwal kepada jemaah.</p></div>
         <a class="pill" href="{{ route('register') }}">Daftar penyelenggara <x-ui.icon name="arrow-right"/></a>
-        @else
-            @if(auth()->user()->role === \App\Enums\UserRole::OrganizerAdmin && !auth()->user()->hasVerifiedEmail())
-                <div><h2>Verifikasi emailmu</h2><p>Buka halaman verifikasi untuk meminta tautan baru.</p></div>
-            @else
-                <div><h2>Kelola KajianKami</h2><p>Buka dasbor untuk mengelola kegiatan.</p></div>
-            @endif
-            <x-ui.account-link />
-        @endguest
     </section>
+    @endif
 </x-layouts.public>

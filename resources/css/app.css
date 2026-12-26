@@ -39,11 +39,27 @@ h1,.upcoming h2,.invite h2,.access-art h2,.public-site main>h2{font:500 clamp(2r
 .pill,.share a:first-child,.shortcuts a:first-child{background:var(--forest);color:white}
 .pill:hover,.control.bg-brand-700:hover,.shortcuts a:first-child:hover{background:#223328}
 .public-site main:has(.hero){padding-block:0}
-.hero{margin-inline:calc(-1 * var(--gutter));padding-left:var(--gutter);background:var(--forest);display:grid;grid-template-columns:46% 54%;align-items:stretch;color:white}
-.intro{align-self:center;padding:64px 32px 68px 0}
+.hero{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);background:var(--forest);display:grid;grid-template-columns:47% 53%;color:white;position:relative;isolation:isolate;overflow:hidden}
+.intro{align-self:center;padding:54px 24px 58px 0}
 .hero h1{color:var(--paper);font-size:clamp(3.25rem,4.85vw,4.55rem);line-height:1.075;max-width:15ch}
 .hero em{color:#d2dfbf;font-weight:500;font-style:normal}
-.hero img{width:100%;height:100%;min-height:0;aspect-ratio:1.42;object-fit:cover;border-radius:340px 0 0 340px;border-left:7px solid var(--moss)}
+.serambi{align-self:end;width:100%;height:auto;color:var(--silk);overflow:visible;pointer-events:none}
+.public-site,.workspace{--weave:url('/images/anyaman.svg');isolation:isolate;position:relative}
+.public-site::before,.workspace::before,.hero::before,.site-foot::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--weave) center top/144px repeat;
+}
+.public-site::before,.workspace::before{opacity:.15;mask-image:linear-gradient(90deg,#000,transparent 31% 69%,#000)}
+.site-head{background:var(--paper)}
+.hero::before{opacity:.22;mask-image:linear-gradient(115deg,#000,transparent 26%,#000 82%)}
+.site-foot{position:relative;isolation:isolate}
+.site-foot::before{opacity:.17;mask-image:linear-gradient(90deg,transparent,#000 60%,transparent)}
+.intro::before{
+    content:"";display:block;width:116px;height:24px;margin-bottom:22px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 116 24' fill='none' stroke='%23d0c2b5'%3E%3Cpath d='M12 1 15 5H19V9L23 12 19 15V19H15L12 23 9 19H5V15L1 12 5 9V5H9Z M12 7 17 12 12 17 7 12ZM29 12H103M106 12l4-3 4 3-4 3Z'/%3E%3C/svg%3E") no-repeat;
+}
+.invite{position:relative;isolation:isolate;overflow:hidden}
+.invite::before{content:"";position:absolute;z-index:-1;bottom:0;right:calc(var(--gutter) + 280px);width:min(21vw,300px);aspect-ratio:340/125;background:url('/images/kubah.svg') center bottom/contain no-repeat;opacity:.28}
 .intro p{font-size:18px;max-width:44ch;margin:24px 0 32px;color:#e1e6de;line-height:1.6}
 .hero .pill{min-height:52px;padding-inline:26px;font-size:16px}
 .light,.light:hover{background:#f4f1e9;color:#27392e}
@@ -150,6 +166,13 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
 .workspace [role=status]{border-radius:12px}
 .workspace section a.underline{font-weight:650}
 .workspace .surface form>*{min-width:0}
+@media(min-width:781px) and (max-width:1240px){
+ .intro{padding-block:clamp(30px,3.5vw,44px)}
+ .intro::before{margin-bottom:15px}
+ .intro p{font-size:16px;margin:18px 0 24px}
+ .hero h1{font-size:5vw}
+ .invite::before{width:18vw;opacity:.16}
+}
 @media(max-width:1060px){
  .directory{grid-template-columns:330px minmax(0,1fr);gap:20px}
  .directory .listing{grid-template-columns:1fr}
@@ -158,8 +181,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
  .workspace aside ul{display:flex;gap:4px;flex-wrap:wrap;margin:0}
  .workspace aside h2{display:none}
  .workspace aside li{margin:0}
- .hero{grid-template-columns:52% 48%}
- .hero .pill{padding-inline:17px}
+ .hero{grid-template-columns:49% 51%}
+ .hero .pill{padding-inline:15px;font-size:15px;min-height:46px}
  .intro{padding-right:18px}
  .site-head nav{gap:22px}
  .access{padding:0;gap:5%}
@@ -175,12 +198,16 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
  .brand svg{width:20px}
  .site-head .pill{padding:9px 16px;min-height:42px}
  .hero{display:flex;flex-direction:column;padding:0}
+ .hero::before{mask-image:linear-gradient(150deg,#000,transparent 22%,transparent 39%,#000 72%)}
+ .public-site::before{opacity:.11}
  .intro{padding:34px var(--gutter) 30px;width:100%}
  .hero h1{font-size:clamp(38px,10.8vw,58px);max-width:16ch}
  .intro p{font-size:16px;margin:18px 0 24px}
  .actions{gap:10px}
  .hero .pill{font-size:14px;min-height:46px;padding-inline:15px;gap:7px}
- .hero img{width:95%;align-self:flex-end;aspect-ratio:1.63;height:auto;border-left-width:4px}
+ .serambi{align-self:center;width:min(91%,510px);overflow:hidden}
+ .intro::before{margin-bottom:14px;width:88px;height:18px}
+ .invite::before{right:-22px;width:49%;opacity:.21}
  .upcoming{padding-block:34px}
  .section-head{gap:6px;margin-bottom:20px}
  .section-head h2{font-size:clamp(20px,5.9vw,30px)}

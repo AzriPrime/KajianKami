@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             );
         }
 
+        $middleware->prependToGroup('web', \App\Http\Middleware\PublicDemo::class);
         $middleware->appendToGroup('web', EnsureActiveUser::class);
         $middleware->alias(['role' => EnsureRole::class]);
     })

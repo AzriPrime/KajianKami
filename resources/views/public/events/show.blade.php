@@ -6,9 +6,23 @@
     
     <p class="mt-5 whitespace-pre-wrap">{{ $event->description }}</p>@if($event->speaker)<p class="mt-3">Pemateri: {{ $event->speaker }}</p>@endif
     @if($event->is_contact_public && $event->contact)<p class="mt-3">Kontak: {{ $event->contact }}</p>@endif
-    @if($event->map_url)<p class="mt-3"><a class="text-brand-800 underline" rel="noopener noreferrer" target="_blank" href="{{ $event->map_url }}">Peta lokasi</a></p>@endif
+    @if($event->map_url)
+        <x-ui.map-embed :url="$event->map_url" :query="$event->venue ?: ($event->organizer->name.', '.$event->organizer->address.', '.$event->organizer->city.', '.$event->organizer->province)" label="Peta lokasi" />
+    @endif
     @if($event->online_url)<p class="mt-3"><a class="text-brand-800 underline" rel="noopener noreferrer" target="_blank" href="{{ $event->online_url }}">Tautan online</a></p>@endif
     <div class="mt-5 flex flex-wrap gap-2">@foreach($event->categories as $category)<span class="rounded-full bg-brand-100 px-3 py-1 text-sm text-brand-900">{{ $category->name }}</span>@endforeach</div>
+    @unless(config('demo.enabled'))
     <div class="share actions mt-6"><a class="text-brand-800 underline" href="{{ route('events.ics', $event->slug) }}">Tambahkan ke kalender</a><a class="text-brand-800 underline" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text={{ rawurlencode($event->title.' '.route('events.show', $event->slug)) }}">Bagikan lewat WhatsApp</a></div>
+    @endunless
+    @if(auth()->user()?->role === \App\Enums\UserRole::SuperAdmin && $event->moderation_status === \App\Enums\ModerationStatus::Visible)
+        <div class="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-4">
+            <p class="mb-2 text-sm font-semibold text-rose-800">Moderasi Super Admin</p>
+            <form method="POST" action="{{ route('super.events.hide', $event) }}" class="flex flex-wrap gap-2">
+                @csrf @method('PATCH')
+                <input name="reason" required maxlength="2000" aria-label="Alasan take down" placeholder="Alasan take down" class="min-h-11 flex-1 rounded-lg border border-rose-300 bg-white px-3 text-sm">
+                <x-ui.button type="submit" variant="secondary">Take down</x-ui.button>
+            </form>
+        </div>
+    @endif
 </div></div>
     </x-layouts.public>

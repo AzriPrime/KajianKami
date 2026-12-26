@@ -14,8 +14,6 @@
             <div class="space-y-1"><label for="mode" class="block text-sm font-medium">Mode</label><select id="mode" name="mode" required class="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"><option value="">Pilih mode</option>@foreach (['offline' => 'Offline', 'online' => 'Online', 'hybrid' => 'Hybrid'] as $value => $label)<option value="{{ $value }}" @selected(old('mode', $event?->mode) === $value)>{{ $label }}</option>@endforeach</select>@error('mode')<p class="text-sm text-rose-700">{{ $message }}</p>@enderror</div>
             <x-ui.field name="venue" label="Tempat fisik" :value="$event?->venue" />
             <x-ui.field name="map_url" type="url" label="Tautan peta" :value="$event ? $event->map_url : auth()->user()->organizer?->google_maps_url" />
-            <x-ui.field name="latitude" type="number" label="Lintang lokasi kegiatan (opsional; kosong = lokasi organisasi)" :value="$event?->latitude" step="0.000001" min="-90" max="90" />
-            <x-ui.field name="longitude" type="number" label="Bujur lokasi kegiatan (opsional)" :value="$event?->longitude" step="0.000001" min="-180" max="180" />
             <x-ui.field name="online_url" type="url" label="Tautan online" :value="$event?->online_url" />
             <h2 class="form-title">Kontak jemaah</h2>
             <x-ui.field name="contact" label="Kontak kegiatan" :value="$event ? $event->contact : auth()->user()->organizer?->contact" />

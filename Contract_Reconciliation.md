@@ -1,5 +1,18 @@
 # Contract reconciliation — approved E-01/E-02/E-03
 
+## Perbedaan antara kontrak dan implementasi per 26 Desember 2026
+
+| Acuan | Implementasi teramati | Keputusan lanjutan |
+|---|---|---|
+| [E-05](Elephant_Decision_E05_GEO_2026-12-18.md) | UI hanya meminta lokasi perangkat. Koordinat GET tetap berpasangan dan radius tersedia. Pengajuan verifikasi kini membutuhkan dua bukti dan Google Maps tanpa mewajibkan titik. | Selaraskan persyaratan dengan Elephant. Jangan menyatakan ekstraksi otomatis koordinat dari tautan. |
+| [E-06A](Elephant_Amendment_E06A_Interim_UI_UX.md) | Earthen Luxe dan revisi Serambi dibuat langsung di Blade. | Simpan Figma sebagai acuan awal. Minta evaluasi manusia atas kandidat terbaru sebelum promosi. |
+| Infrastruktur awal dan E-07 | Docker Desktop tercatat dalam keputusan awal. Kiri dipakai sekarang untuk layanan utama dan staging. Git main memiliki baseline lokal. | Catat implementasi aktual tanpa mengubah keputusan terkunci. Pastikan pemilik operasi, proses review, startup dan strategi pemulihan. |
+| E-04 | Ada bukti deployment teknis sebelum penutupan formal persetujuan data asli. | Akses publik dan kewenangan mengumpulkan dokumen harus dievaluasi terpisah. |
+
+[Daftar keputusan yang diperlukan](Elephant_Decisions_Required.md) · [Temuan](Known_Issues.md)
+
+## Rekonsiliasi historis
+
 Elephant approved `Elephant_Final_Contract_E01_E02_E03.md` v1.0 on 14 Desember 2026. That byte-identical root file supersedes conflicting draft details in the Wave 0 package. The updated documents below reproduce its approved sections or map them without changing their meaning.
 
 | Contract | Final location | Reconciliation result |
