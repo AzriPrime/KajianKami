@@ -20,3 +20,21 @@
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
 /storage/logs/
+
+# Local reports, handoffs, design captures and document exports
+*.md
+!README.md
+*.doc
+*.docx
+*.pdf
+*.zip
+/Current_UI_Screenshots/
+/KajianKami_EGM_Wave0/
+/Dokumen_Serambi/
+/Laporan_Pengujian_Ulang/
+/Arsitektur_Deployment_KajianKami.png
+/docs/qa-retake/
+/docs/evidence/
+/docs/review/*.png
+/docs/performance/probe-results-*.json
+/docs/remediation/composer-audit-*.json
